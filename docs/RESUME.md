@@ -1,6 +1,23 @@
-# 재시작 안내 (2026-11-18 기준)
+# 재시작 안내 (2026-12-01 기준)
 
 PC를 껐다 켠 뒤 이 파일부터 읽으면 바로 이어서 작업할 수 있습니다.
+
+## 이어서 작업할 때 붙여넣을 프롬프트
+
+새 세션을 열고 아래를 그대로 붙여 넣으면 됩니다.
+
+```text
+~/Projects/bug-explorer (곤충 탐험대 웹 게임) 작업을 이어서 해. 먼저 docs/RESUME.md 를 읽고 현재 상태·파일 구조·작업 순서·움직임 구조 메모를 파악한 뒤, 필요하면 docs/PROMPTS.md 에서 지금까지의 요청 흐름을 확인해.
+규칙: 답변은 한글로. app.html·templates.js·species.js 만 고치고 index.html 은 python3 build.py 로 생성. 빌드 후 문법 검사와 로컬 서버(python3 -m http.server) + 브라우저 확인까지 하고 결과를 보고해. 커밋·푸시는 내가 시키기 전엔 하지 말고, 푸시는 GitHub origin main 에만 해 (GitLab 금지, main 푸시가 곧 GitHub Pages 배포).
+마지막 커밋은 8615861 "곤충 행동 고도화" 이고 docs 갱신 커밋이 그 뒤에 있어. 다음 할 일: (여기에 요청을 적는다)
+```
+
+## 다음에 손댈 만한 것 (아이디어, 아직 요청받지 않음)
+
+- 곤충 행동을 맵·시간대별로 더 세분화 (밤에 느려지기, 비 오는 날 등)
+- 탐험가 표정 변화 (잡기 성공·실패·놀람)와 효과음
+- 도감 통계(맵별 수집률) 화면
+- 모바일 성능 점검 (저사양 기기에서 잔상·스프링 계산 비용)
 
 ## 지금 상태
 
@@ -28,7 +45,7 @@ PC를 껐다 켠 뒤 이 파일부터 읽으면 바로 이어서 작업할 수 �
 python3 build.py                 # app.html + templates.js + species.js + photos.json → index.html
 python3 -m http.server 8032      # http://localhost:8032/index.html 에서 확인
 python3 fetch_photos.py          # 새 종을 추가했을 때만 (사진 수집)
-python3 tools/export_prompts.py  # 요청 기록을 docs/PROMPTS.md 로 갱신
+python3 tools/export_prompts.py  # 요청 기록을 docs/PROMPTS.md 로 갱신 (세션 2개 합침)
 ```
 
 빌드 후에는 문법 검사를 한 번 돌립니다.
@@ -78,8 +95,22 @@ cp /tmp/parts/hero.json hero/hero.json && python3 build.py
 - 곤충 행동: `u.st`('go'/'pause')와 `u.stT` 타이머로 가다 서다, `u.style`(flyStyle: flutter/dart/buzz/plain)로 비행 습성, `u.crouch` 점프 준비, `u.startle` 놀람(flee → 0.12초 뒤 fleeNow), `u.look` 둘러보기 회전, `u.animT` 속도 비례 프레임.
 - 곤충: `u.vxv/vyv` 실제 속도, 이동 종류별 목표 속도(tvx/tvy)로 가속. `u.rot` 은 감쇠 스프링(K=70)으로 목표 각도를 따라가고, `u.face` 는 옆모습 템플릿의 좌우 보간, `u.sqz` 는 점프 탄성, `u.trail` 은 잔상.
 
+## 검증 방법 (지금까지 쓴 방식)
+
+- `python3 -m http.server 8765` 를 저장소에서 띄우고 Chrome 으로 `http://localhost:8765/index.html` 을 연다.
+- 콘솔에서 `__dbg.keys` 에 방향키를 넣어 걷기·달리기를 흉내내고, `__dbg.swing()` 으로 휘두르기를 발생시킨 뒤 `__dbg.pose`·`__dbg.player`·`__dbg.bugs()` 값을 찍어 NaN·튐이 없는지 본다.
+- 자세 확인은 `requestAnimationFrame` 을 덮어써 슬로모션으로 돌리면서 캔버스 일부를 잘라 한 장의 프레임 시트(overlay 이미지)로 만들어 본다. 브라우저 확대보다 정확하다.
+- 콘솔 오류는 `read_console_messages` 로 마지막에 한 번 더 확인한다.
+
+## 작업 규칙
+
+- 푸시는 GitHub `origin main` 하나뿐 (GitLab 없음). main 푸시가 곧 GitHub Pages 배포이며 반영까지 1~2분.
+- 커밋은 `git -c user.name="yong-hyun01" -c user.email="kyh@mediascope.kr" commit` 로 하고 끝에 `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>` 를 붙인다.
+- 커밋·푸시는 사용자가 시킬 때만. 요청에 "완료되면 바로 커밋 푸시" 가 있으면 그때는 바로 진행.
+- `docs/PROMPTS.md` 는 `python3 tools/export_prompts.py` 로 갱신한다. 세션이 새로 생기면 스크립트의 `SESSIONS` 목록에 세션 ID(`~/.claude/projects/-Users-kyh/*.jsonl` 파일명)를 추가한다.
+
 ## 디버깅 메모
 
-- 게임 내부 상태는 브라우저 콘솔에서 `window.__dbg` 로 봅니다. `bugs()`, `player`, `keys`, `swing()` 이 들어 있습니다.
+- 게임 내부 상태는 브라우저 콘솔에서 `window.__dbg` 로 봅니다. `bugs()`, `time`, `cam`, `player`, `keys`, `swing()`, `pose` 가 들어 있습니다.
 - 저장 데이터는 `localStorage['bug-explorer-v2']` 입니다.
 - Artifact 화면에서는 외부 사진이 차단되어 그림으로 대체됩니다. 사진 확인은 GitHub Pages 쪽에서 합니다.
