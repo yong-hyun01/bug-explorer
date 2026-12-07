@@ -478,6 +478,13 @@ function stagJaw(style, col) {
   if (style === 'female') { d = 'M84 50 C78 44 76 36 82 30 C88 28 92 34 92 40 C92 44 96 48 100 50 Z'; teeth = tooth(86, 36, 5, 1, 0); }
   else if (style === 'lucanus') { d = 'M84 50 C74 40 66 24 70 6 C72 2 78 2 82 6 C84 10 82 14 80 18 C80 28 88 40 100 48 Z'; teeth = tooth(80, 18, 6, 3) + tooth(82, 28, 6, 2) + tooth(86, 36, 6, 2) + P('M70 6 L66 0 L74 2 Z', jc, 'stroke-width="1"'); }
   else if (style === 'saw') { d = 'M84 50 C72 42 62 28 66 12 C68 6 76 4 82 8 C86 12 86 18 84 24 C84 32 90 42 100 48 Z'; for (let i = 0; i < 6; i++) teeth += tooth(79 + i * 1.2 + (i > 2 ? 2 : 0), 16 + i * 5, 5, 1); }
+  // 세계의 사슴벌레: 기라파(아주 긴 턱·끝 갈고리), 가위(곧고 가는 턱), 큰턱(가운데 큰 이빨), 그란티(톱니 가득한 긴 턱), 넓적 큰형(두꺼운 턱), 무지개(위로 휘는 턱)
+  else if (style === 'giraffe') { d = 'M84 50 C78 30 70 0 72 -40 C73 -48 80 -48 82 -42 C84 -30 82 -12 82 0 C82 20 90 38 100 48 Z'; teeth = tooth(82, 0, 7, 3) + tooth(83, 14, 5, 1.5) + tooth(84, 28, 5, 1.5) + tooth(78, -26, 4, 1.5) + P('M72 -40 L66 -47 L77 -46 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'cyclo') { d = 'M84 50 C76 40 66 14 62 -14 C61 -20 67 -22 70 -16 C74 -4 78 14 82 26 C84 36 92 44 100 48 Z'; teeth = tooth(66, -6, 6, 2) + tooth(80, 34, 6, 2) + P('M62 -14 L57 -20 L66 -19 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'mandi') { d = 'M84 50 C74 38 66 18 68 -10 C70 -18 80 -18 84 -10 C86 -2 84 8 82 16 C82 28 90 40 100 48 Z'; teeth = tooth(82, 16, 11, 6) + tooth(84, 0, 5, 2) + P('M68 -10 L64 -17 L74 -15 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'chias') { d = 'M84 50 C76 36 64 10 60 -24 C59 -30 65 -32 68 -26 C72 -10 78 12 82 24 C84 36 92 44 100 48 Z'; for (let i = 0; i < 8; i++) teeth += tooth(68 + i * 1.8, -18 + i * 5.5, 4, 1); teeth += P('M60 -24 L55 -31 L64 -30 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'titan') { d = 'M84 50 C70 38 60 16 66 -6 C70 -14 82 -14 90 -4 C94 2 92 8 86 12 C82 18 84 34 100 48 Z'; teeth = tooth(86, 12, 9, 5) + tooth(90, -2, 4, 3); }
+  else if (style === 'rainbow') { d = 'M84 50 C70 44 58 32 60 16 C62 4 74 0 82 6 C88 10 88 18 86 24 C84 32 90 42 100 48 Z'; teeth = tooth(86, 24, 8, 3) + tooth(82, 6, 4, 3); }
   else { d = 'M84 50 C70 40 62 24 70 10 C76 4 86 6 92 12 C94 16 92 20 88 22 C84 26 86 36 100 48 Z'; teeth = tooth(84, 24, 8, 4) + tooth(90, 14, 4, 4); }
   return P(d, jc) + teeth + L(d.replace(/Z$/, ''), 1, dark(col, 1.3), 'opacity=".25"') + P(mirror(d), jc) + teeth.replace(/<path d="([^"]+)"/g, (m, dd) => `<path d="${mirror(dd)}"`);
 }
@@ -496,6 +503,7 @@ Object.assign(T, {
     s += SHINE(78, 140, 7, 28, -6, .28) + SHINE(122, 140, 4, 22, 6, .14);
     // 앞가슴등판: 넓고 납작, 가운데 세로선, 뒷모서리
     s += P('M52 84 C54 70 72 64 100 64 C128 64 146 70 148 84 L146 110 C130 114 70 114 54 110 Z', 'url(#pr)') + L('M100 68 L100 110', 1.4, dark(a, .45), 'opacity=".7"') + SHINE(76, 80, 12, 5, -10, .22) + SHINE(124, 80, 8, 4, 10, .12);
+    if (o.irid) s += P(ely, 'url(#ir)') + P(mirror(ely), 'url(#ir)') + P('M56 86 C70 72 130 72 144 86 L142 110 C130 114 70 114 58 110 Z', 'url(#ir)'); // 무지개빛 덧칠
     if (o.spots) o.spots.forEach(([x, y, r]) => { s += C(x, y, r, '#15121A'); });
     // 머리: 넓고 납작, 겹눈 + 눈 가장자리 돌기
     s += P(`M${100 - hw} 62 C${100 - hw} 48 ${100 - hw + 12} 42 100 42 C${100 + hw - 12} 42 ${100 + hw} 48 ${100 + hw} 62 L${100 + hw - 2} 80 C${100 + hw - 16} 84 ${100 - hw + 16} 84 ${100 - hw + 2} 80 Z`, 'url(#hd)') + L(`M${100 - hw + 6} 56 L${100 - hw + 2} 48 M${100 + hw - 6} 56 L${100 + hw - 2} 48`, 2, OL);
@@ -503,7 +511,9 @@ Object.assign(T, {
     // 큰턱 + 더듬이(꺾임, 빗살 곤봉)
     s += stagJaw(jaw, a);
     s += lamellate(100 - hw + 14, 48, -14, -10, col) + lamellate(100 + hw - 14, 48, 14, -10, col);
-    return wrap(G('el', dark(a, 1.05), b, .4, .3) + G('pr', dark(a, .95), dark(a, .4)) + G('hd', dark(a, .9), dark(a, .45)), s, o.shift == null ? 0 : o.shift);
+    if (o.scale) s = `<g transform="translate(100 200) scale(${o.scale}) translate(-100 -200)">${s}</g>`; // 턱이 긴 종은 발끝을 기준으로 줄여 그림 안에 담는다
+    const ir = o.irid ? `<linearGradient id="ir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.irid}" stop-opacity=".6"/><stop offset=".55" stop-color="${o.irid}" stop-opacity="0"/><stop offset="1" stop-color="#F5D76E" stop-opacity=".35"/></linearGradient>` : '';
+    return wrap(G('el', dark(a, 1.05), b, .4, .3) + G('pr', dark(a, .95), dark(a, .4)) + G('hd', dark(a, .9), dark(a, .45)) + ir, s, o.shift == null ? 0 : o.shift);
   },
   // ====== 전용 삽화: 장수풍뎅이 (위에서 본 모습) ======
   rhinoTop: o => {
@@ -981,6 +991,33 @@ const RAW = [
 ['stag_redleg', '홍다리사슴벌레', '딱정벌레', ['forest'], 'night', 'crawl', 2, 'stagTop', { a: '#221C22', leg: '#B5332A', jaw: 'lucanus', headW: 30 }, '3.5cm · 어른 엄지손가락만 해요', '버드나무 수액', '물가의 버드나무 숲', '다리가 붉은색이라 홍다리사슴벌레예요. 다른 사슴벌레와 달리 버드나무를 좋아해요.'],
 ['stag_twospot', '두점박이사슴벌레', '딱정벌레', ['forest'], 'night', 'crawl', 2, 'stagTop', { a: '#B8902E', jaw: 'lucanus', headW: 30, spots: [[84, 88, 4], [116, 88, 4]] }, '4cm · 어른 엄지손가락만 해요', '나무 수액', '제주도의 숲', '등에 까만 점이 두 개 있어요. 제주도에서만 사는 아주 귀한 사슴벌레라 보호하고 있어요.'],
 ['stag_mini', '꼬마넓적사슴벌레', '딱정벌레', ['forest'], 'night', 'crawl', 1, 'stagTop', { a: '#221812', jaw: 'dorcus', headW: 30 }, '2cm · 콩알 세 개 크기', '나무 수액', '썩은 나무 속', '넓적사슴벌레를 작게 줄여 놓은 모습이에요. 썩은 나무 속에서 여러 마리가 함께 살아요.'],
+// ---- 추가: 세계의 사슴벌레 ----
+['stag_giraffe', '기라파톱사슴벌레', '딱정벌레', ['forest', 'rainforest'], 'night', 'crawl', 2, 'stagTop', { a: '#1C130E', jaw: 'giraffe', headW: 34, scale: .7 }, '12cm · 어른 손바닥 길이', '나무 수액', '동남아시아의 열대 숲', '세상에서 가장 긴 사슴벌레예요. 큰턱이 기린(기라파) 목처럼 길어서 붙은 이름이에요. 턱 길이가 몸의 절반이나 돼요.'],
+['stag_palawan', '팔라완넓적사슴벌레', '딱정벌레', ['forest', 'rainforest'], 'night', 'crawl', 2, 'stagTop', { a: '#15100D', jaw: 'titan', headW: 40, scale: .9 }, '11cm · 어른 손바닥 길이', '나무 수액', '필리핀 팔라완섬의 숲', '넓적사슴벌레 중에서 가장 커요. 턱 힘이 아주 세서 사슴벌레 씨름의 챔피언이라고 불러요.'],
+['stag_mandi', '만디불라리스큰턱사슴벌레', '딱정벌레', ['forest', 'rainforest'], 'night', 'crawl', 2, 'stagTop', { a: '#2A1A10', jaw: 'mandi', headW: 34, scale: .85 }, '11cm · 어른 손바닥 길이', '나무 수액', '수마트라·보르네오의 열대 숲', '큰턱 가운데에 커다란 이빨이 하나씩 있어요. 성질이 사나워서 다른 사슴벌레를 보면 턱을 활짝 벌려요.'],
+['stag_metal', '메탈리퍼가위사슴벌레', '딱정벌레', ['forest', 'rainforest'], 'night', 'crawl', 2, 'stagTop', { a: '#8A6626', jaw: 'cyclo', headW: 30, scale: .85 }, '9cm · 어른 손바닥 길이', '나무 수액', '인도네시아 술라웨시의 숲', '몸이 금속처럼 반짝이는 구릿빛이에요. 가위처럼 길고 곧은 턱으로 싸우지만 몸은 가늘고 가벼워요.'],
+['stag_chile', '그란티사슴벌레', '딱정벌레', ['forest', 'mountain'], 'night', 'crawl', 2, 'stagTop', { a: '#4A3A1C', irid: '#2E8B57', jaw: 'chias', headW: 28, scale: .8 }, '9cm · 어른 손바닥 길이', '나무 수액', '칠레의 서늘한 숲', '다윈이 "세상에서 가장 멋진 벌레"라고 적은 사슴벌레예요. 가늘고 긴 턱에 톱니가 가득하고 몸은 초록빛으로 반짝여요.'],
+['stag_rainbow', '무지개사슴벌레', '딱정벌레', ['forest', 'rainforest'], 'both', 'crawl', 2, 'stagTop', { a: '#126B3C', irid: '#C0392B', jaw: 'rainbow', headW: 32 }, '6cm · 어른 손가락 길이', '나무 수액, 과일', '호주의 열대 숲', '등이 초록·빨강·금색으로 무지개처럼 반짝여요. 세상에서 가장 아름다운 사슴벌레로 뽑혀요. 턱이 위로 둥글게 휘어 올라가요.'],
+['stag_antaeus', '안타에우스왕사슴벌레', '딱정벌레', ['forest', 'rainforest'], 'night', 'crawl', 2, 'stagTop', { a: '#100C0C', jaw: 'dorcus', headW: 40 }, '9cm · 어른 손바닥 길이', '나무 수액', '히말라야와 동남아시아의 숲', '새까맣고 반질반질한 몸에 넓은 가슴이 멋져요. 왕사슴벌레의 친척 중 가장 크고 무거워요.'],
+['stag_gold', '로젠버그황금사슴벌레', '딱정벌레', ['forest', 'mountain', 'rainforest'], 'night', 'crawl', 2, 'stagTop', { a: '#D4A93A', jaw: 'titan', headW: 32 }, '7cm · 어른 손가락 길이', '나무 수액', '자바섬의 높은 산 숲', '온몸이 황금빛으로 빛나요. 축축하면 색이 어두워지고 마르면 다시 금빛이 되는 신기한 사슴벌레예요.'],
+['stag_europe', '유럽사슴벌레', '딱정벌레', ['forest'], 'night', 'crawl', 1, 'stagTop', { a: '#5A2A14', jaw: 'lucanus', headW: 32 }, '8cm · 어른 손바닥 길이', '나무 수액', '유럽의 참나무 숲', '유럽에서 가장 큰 딱정벌레예요. 턱이 사슴뿔을 꼭 닮아서 영어로도 "사슴벌레(스태그 비틀)"라고 불러요.'],
+// ---- 추가: 열대우림 ----
+['hercules', '헤라클레스장수풍뎅이', '딱정벌레', ['rainforest'], 'night', 'crawl', 2, 'rhinoTop', { a: '#5A6A2E', horn: 'big' }, '17cm · 어른 손 길이', '썩은 과일, 나무 수액', '중앙·남아메리카의 열대 숲', '세상에서 가장 긴 딱정벌레예요. 긴 뿔 두 개로 집게처럼 상대를 집어 들어요. 날개가 축축하면 까맣게, 마르면 올리브색으로 변해요.'],
+['morpho', '모르포나비', '나비', ['rainforest'], 'day', 'fly', 2, 'butterfly', { a: '#3B8BFF', b: '#1A3FB0', lo: '#2F6FE8', tipStyle: 'none', body: '#1E1A26', spots: [[40, 60, 3, '#fff']] }, '15cm · 날개를 펴면 어른 손 두 개 길이', '썩은 과일즙', '아마존 열대 숲', '날개가 하늘보다 파랗게 반짝여요. 파란 물감이 아니라 비늘의 작은 홈이 빛을 반사해서 파랗게 보이는 거예요. 날개를 접으면 갈색이라 숨기 좋아요.'],
+['glasswing', '유리날개나비', '나비', ['rainforest'], 'day', 'fly', 1, 'butterfly', { a: '#EAF4FF', b: '#3A2A26', lo: '#D8ECF8', tipStyle: 'none', body: '#3A2A26' }, '6cm · 어른 손가락 길이', '꽃의 꿀', '중앙아메리카의 숲', '날개가 유리처럼 투명해서 건너편이 보여요. 새가 찾기 어려워서 살아남기 좋아요.'],
+['goliath', '골리앗꽃무지', '딱정벌레', ['rainforest'], 'day', 'crawl', 2, 'beetle', { a: '#F3EFE4', b: '#3A2A26', shape: 'oval', head: '#2A1E1E', pron: '#F3EFE4', stripes: 3, stripeColor: '#2A1E1E', antClub: true }, '11cm · 어른 손바닥 길이', '과일, 나무 수액', '아프리카의 열대 숲', '세상에서 가장 무거운 곤충 중 하나예요. 애벌레가 어른 주먹만 해요. 하얀 몸에 까만 줄무늬가 멋져요.'],
+['titan_beetle', '타이탄하늘소', '딱정벌레', ['rainforest'], 'night', 'crawl', 2, 'beetle', { a: '#4A2E1A', b: '#2A1A10', shape: 'long', antLong: true, head: '#2A1A10', pron: '#3A2414' }, '17cm · 어른 손 길이', '어른이 되면 안 먹어요', '아마존 열대 숲', '세상에서 가장 큰 딱정벌레 중 하나예요. 턱 힘이 세서 연필을 뚝 부러뜨려요. 어른이 되면 아무것도 안 먹고 짝만 찾아다녀요.'],
+['harlequin_beetle', '할리퀸하늘소', '딱정벌레', ['rainforest'], 'day', 'crawl', 2, 'beetle', { a: '#C8742A', b: '#7A3A16', shape: 'long', antLong: true, head: '#2A1A10', pron: '#C8742A', spots: [[80, 110, 5, '#15121A'], [120, 110, 5, '#15121A'], [84, 140, 5, '#F3E7C3'], [116, 140, 5, '#F3E7C3'], [92, 165, 4, '#15121A'], [108, 165, 4, '#15121A']] }, '7cm · 어른 손가락 길이, 앞다리는 그보다 길어요', '나무 수액', '중앙·남아메리카의 열대 숲', '광대 옷처럼 알록달록해서 할리퀸이에요. 수컷은 앞다리가 몸보다 길어요. 등에 작은 거미들을 태우고 다니기도 해요.'],
+['leafcutter_ant', '잎꾼개미', '벌', ['rainforest'], 'day', 'crawl', 1, 'ant', { a: '#A0522D', big: true, jaws: true }, '1cm · 콩알만 해요', '잎으로 키운 곰팡이', '열대 숲 땅속 개미집', '잎을 잘라 머리 위에 들고 줄지어 집으로 가요. 그 잎으로 곰팡이를 키워서 먹어요. 농사를 짓는 개미예요!'],
+['bullet_ant', '총알개미', '벌', ['rainforest'], 'both', 'crawl', 2, 'ant', { a: '#2A1E1A', big: true, jaws: true }, '2.5cm · 콩알 네 개 크기', '작은 곤충, 꽃꿀', '열대 숲 나무 밑', '세상에서 가장 아프게 쏘는 곤충이에요. 총에 맞은 것처럼 아프다고 총알개미예요. 멀리서 보기만 해요.'],
+['army_ant', '군대개미', '벌', ['rainforest'], 'both', 'crawl', 1, 'ant', { a: '#8A3A1A', head: '#6A2A12' }, '1cm · 콩알만 해요', '다른 곤충', '열대 숲 바닥', '집이 없이 수십만 마리가 군대처럼 행진해요. 밤에는 서로 몸을 붙잡아 개미로 된 집을 만들어요.'],
+['orchid_mantis', '난초사마귀', '사마귀', ['rainforest'], 'day', 'crawl', 2, 'mantis', { a: '#FFD6E8' }, '6cm · 어른 손가락 길이', '나비, 벌', '열대 숲의 꽃 위', '분홍 꽃잎처럼 생겨서 난초 꽃 위에 앉아 있으면 꽃인 줄 알아요. 꿀을 먹으러 온 벌과 나비를 낚아채요.'],
+['giant_stick', '거대대벌레', '대벌레', ['rainforest'], 'night', 'crawl', 2, 'stick', { a: '#8A6A3A' }, '35cm · 어른 팔 길이', '나뭇잎', '보르네오의 열대 숲', '세상에서 가장 긴 곤충이에요. 다리를 펴면 자보다 길어요. 나뭇가지랑 똑같아서 낮에는 아무도 못 찾아요.'],
+['atlas_moth', '아틀라스나방', '나방', ['rainforest'], 'night', 'fly', 2, 'moth', { a: '#C8742A', lo: '#8A4A1E', eyespot: true }, '25cm · 날개를 펴면 어른 손 두 개 길이', '어른이 되면 안 먹어요', '동남아시아의 열대 숲', '세상에서 가장 큰 나방 중 하나예요. 날개 끝이 뱀 머리처럼 생겨서 새가 무서워해요. 입이 없어서 애벌레 때 먹어 둔 힘으로 살아요.'],
+['lantern_bug', '랜턴벌레', '매미', ['rainforest'], 'both', 'fly', 2, 'cicada', { a: '#8CB84A', h: '#D98A3A', wing: '#F0E0B0' }, '9cm · 어른 손바닥 길이', '나무 수액', '남아메리카의 열대 숲', '머리가 땅콩처럼 길쭉하게 튀어나왔어요. 옛날 사람들은 머리에서 빛이 난다고 믿어서 랜턴벌레예요. 뒷날개엔 커다란 눈알 무늬가 있어요.'],
+['redeye_frog', '붉은눈청개구리', '곤충 아님!', ['rainforest'], 'night', 'hop', 2, 'frog', { a: '#4FC24A', eye: '#E53935', stripe: '#2E8B57' }, '7cm · 어른 손바닥만 해요', '곤충', '열대 숲의 큰 잎 위', '눈이 새빨개요. 낮에는 잎 위에서 눈을 감고 자다가 적이 오면 눈을 번쩍 떠서 깜짝 놀라게 해요.', 'not'],
+['poison_frog', '독화살개구리', '곤충 아님!', ['rainforest'], 'day', 'hop', 2, 'frog', { a: '#2F6FE8', spots: '#15121A', eye: '#15121A' }, '4cm · 어른 엄지손가락만 해요', '개미, 진드기', '열대 숲 바닥의 낙엽', '피부에 독이 있어서 색이 화려해요. "나 독 있어!" 하고 알려주는 거예요. 절대 만지면 안 돼요.', 'not'],
+['goliath_birdeater', '골리앗버드이터', '곤충 아님!', ['rainforest'], 'night', 'crawl', 2, 'spider', { a: '#5A3A2A', fat: true, bands: '#8A5A3A' }, '28cm · 다리를 펴면 접시만 해요', '곤충, 개구리', '아마존 열대 숲 땅굴', '세상에서 가장 큰 거미예요. 이름은 "새를 먹는 거미"지만 사실 곤충을 주로 먹어요. 다리를 비벼서 쉭쉭 소리를 내요.', 'not'],
 // ---- 추가: 연못 ----
 ['whirligig', '물매암이', '딱정벌레', ['pond', 'river'], 'day', 'swim', 0, 'waterbeetle', { a: '#2E2A33', edge: '#5A5A6A' }, '0.7cm · 새끼손톱만 해요', '물에 떨어진 벌레', '잔잔한 물 위', '물 위를 빙글빙글 맴돌아요. 눈이 위아래 둘로 나뉘어 있어 물 위와 물속을 동시에 볼 수 있어요.'],
 ['backswimmer', '송장헤엄치개', '노린재', ['pond'], 'both', 'swim', 1, 'waterbug', { a: '#8A8A6A', small: true }, '1.2cm · 콩알 두 개 크기', '작은 벌레, 올챙이', '연못 속', '배를 위로 하고 거꾸로 헤엄쳐요. 노처럼 긴 뒷다리로 물을 저어 빠르게 움직여요.'],

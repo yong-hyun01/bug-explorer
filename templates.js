@@ -478,6 +478,13 @@ function stagJaw(style, col) {
   if (style === 'female') { d = 'M84 50 C78 44 76 36 82 30 C88 28 92 34 92 40 C92 44 96 48 100 50 Z'; teeth = tooth(86, 36, 5, 1, 0); }
   else if (style === 'lucanus') { d = 'M84 50 C74 40 66 24 70 6 C72 2 78 2 82 6 C84 10 82 14 80 18 C80 28 88 40 100 48 Z'; teeth = tooth(80, 18, 6, 3) + tooth(82, 28, 6, 2) + tooth(86, 36, 6, 2) + P('M70 6 L66 0 L74 2 Z', jc, 'stroke-width="1"'); }
   else if (style === 'saw') { d = 'M84 50 C72 42 62 28 66 12 C68 6 76 4 82 8 C86 12 86 18 84 24 C84 32 90 42 100 48 Z'; for (let i = 0; i < 6; i++) teeth += tooth(79 + i * 1.2 + (i > 2 ? 2 : 0), 16 + i * 5, 5, 1); }
+  // 세계의 사슴벌레: 기라파(아주 긴 턱·끝 갈고리), 가위(곧고 가는 턱), 큰턱(가운데 큰 이빨), 그란티(톱니 가득한 긴 턱), 넓적 큰형(두꺼운 턱), 무지개(위로 휘는 턱)
+  else if (style === 'giraffe') { d = 'M84 50 C78 30 70 0 72 -40 C73 -48 80 -48 82 -42 C84 -30 82 -12 82 0 C82 20 90 38 100 48 Z'; teeth = tooth(82, 0, 7, 3) + tooth(83, 14, 5, 1.5) + tooth(84, 28, 5, 1.5) + tooth(78, -26, 4, 1.5) + P('M72 -40 L66 -47 L77 -46 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'cyclo') { d = 'M84 50 C76 40 66 14 62 -14 C61 -20 67 -22 70 -16 C74 -4 78 14 82 26 C84 36 92 44 100 48 Z'; teeth = tooth(66, -6, 6, 2) + tooth(80, 34, 6, 2) + P('M62 -14 L57 -20 L66 -19 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'mandi') { d = 'M84 50 C74 38 66 18 68 -10 C70 -18 80 -18 84 -10 C86 -2 84 8 82 16 C82 28 90 40 100 48 Z'; teeth = tooth(82, 16, 11, 6) + tooth(84, 0, 5, 2) + P('M68 -10 L64 -17 L74 -15 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'chias') { d = 'M84 50 C76 36 64 10 60 -24 C59 -30 65 -32 68 -26 C72 -10 78 12 82 24 C84 36 92 44 100 48 Z'; for (let i = 0; i < 8; i++) teeth += tooth(68 + i * 1.8, -18 + i * 5.5, 4, 1); teeth += P('M60 -24 L55 -31 L64 -30 Z', jc, 'stroke-width="1"'); }
+  else if (style === 'titan') { d = 'M84 50 C70 38 60 16 66 -6 C70 -14 82 -14 90 -4 C94 2 92 8 86 12 C82 18 84 34 100 48 Z'; teeth = tooth(86, 12, 9, 5) + tooth(90, -2, 4, 3); }
+  else if (style === 'rainbow') { d = 'M84 50 C70 44 58 32 60 16 C62 4 74 0 82 6 C88 10 88 18 86 24 C84 32 90 42 100 48 Z'; teeth = tooth(86, 24, 8, 3) + tooth(82, 6, 4, 3); }
   else { d = 'M84 50 C70 40 62 24 70 10 C76 4 86 6 92 12 C94 16 92 20 88 22 C84 26 86 36 100 48 Z'; teeth = tooth(84, 24, 8, 4) + tooth(90, 14, 4, 4); }
   return P(d, jc) + teeth + L(d.replace(/Z$/, ''), 1, dark(col, 1.3), 'opacity=".25"') + P(mirror(d), jc) + teeth.replace(/<path d="([^"]+)"/g, (m, dd) => `<path d="${mirror(dd)}"`);
 }
@@ -496,6 +503,7 @@ Object.assign(T, {
     s += SHINE(78, 140, 7, 28, -6, .28) + SHINE(122, 140, 4, 22, 6, .14);
     // 앞가슴등판: 넓고 납작, 가운데 세로선, 뒷모서리
     s += P('M52 84 C54 70 72 64 100 64 C128 64 146 70 148 84 L146 110 C130 114 70 114 54 110 Z', 'url(#pr)') + L('M100 68 L100 110', 1.4, dark(a, .45), 'opacity=".7"') + SHINE(76, 80, 12, 5, -10, .22) + SHINE(124, 80, 8, 4, 10, .12);
+    if (o.irid) s += P(ely, 'url(#ir)') + P(mirror(ely), 'url(#ir)') + P('M56 86 C70 72 130 72 144 86 L142 110 C130 114 70 114 58 110 Z', 'url(#ir)'); // 무지개빛 덧칠
     if (o.spots) o.spots.forEach(([x, y, r]) => { s += C(x, y, r, '#15121A'); });
     // 머리: 넓고 납작, 겹눈 + 눈 가장자리 돌기
     s += P(`M${100 - hw} 62 C${100 - hw} 48 ${100 - hw + 12} 42 100 42 C${100 + hw - 12} 42 ${100 + hw} 48 ${100 + hw} 62 L${100 + hw - 2} 80 C${100 + hw - 16} 84 ${100 - hw + 16} 84 ${100 - hw + 2} 80 Z`, 'url(#hd)') + L(`M${100 - hw + 6} 56 L${100 - hw + 2} 48 M${100 + hw - 6} 56 L${100 + hw - 2} 48`, 2, OL);
@@ -503,7 +511,9 @@ Object.assign(T, {
     // 큰턱 + 더듬이(꺾임, 빗살 곤봉)
     s += stagJaw(jaw, a);
     s += lamellate(100 - hw + 14, 48, -14, -10, col) + lamellate(100 + hw - 14, 48, 14, -10, col);
-    return wrap(G('el', dark(a, 1.05), b, .4, .3) + G('pr', dark(a, .95), dark(a, .4)) + G('hd', dark(a, .9), dark(a, .45)), s, o.shift == null ? 0 : o.shift);
+    if (o.scale) s = `<g transform="translate(100 200) scale(${o.scale}) translate(-100 -200)">${s}</g>`; // 턱이 긴 종은 발끝을 기준으로 줄여 그림 안에 담는다
+    const ir = o.irid ? `<linearGradient id="ir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.irid}" stop-opacity=".6"/><stop offset=".55" stop-color="${o.irid}" stop-opacity="0"/><stop offset="1" stop-color="#F5D76E" stop-opacity=".35"/></linearGradient>` : '';
+    return wrap(G('el', dark(a, 1.05), b, .4, .3) + G('pr', dark(a, .95), dark(a, .4)) + G('hd', dark(a, .9), dark(a, .45)) + ir, s, o.shift == null ? 0 : o.shift);
   },
   // ====== 전용 삽화: 장수풍뎅이 (위에서 본 모습) ======
   rhinoTop: o => {

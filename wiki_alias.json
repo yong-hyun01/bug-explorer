@@ -2328,5 +2328,247 @@
    "ko",
    "유사비행"
   ]
+ ],
+ "stag_giraffe": [
+  [
+   "en",
+   "Prosopocoilus giraffa"
+  ],
+  [
+   "commons",
+   "Prosopocoilus giraffa"
+  ]
+ ],
+ "stag_palawan": [
+  [
+   "en",
+   "Dorcus titanus"
+  ],
+  [
+   "commons",
+   "Dorcus titanus palawanicus"
+  ]
+ ],
+ "stag_mandi": [
+  [
+   "en",
+   "Hexarthrius mandibularis"
+  ],
+  [
+   "commons",
+   "Hexarthrius mandibularis"
+  ]
+ ],
+ "stag_metal": [
+  [
+   "en",
+   "Cyclommatus metallifer"
+  ],
+  [
+   "commons",
+   "Cyclommatus metallifer"
+  ]
+ ],
+ "stag_chile": [
+  [
+   "en",
+   "Chiasognathus grantii"
+  ],
+  [
+   "commons",
+   "Chiasognathus grantii"
+  ]
+ ],
+ "stag_rainbow": [
+  [
+   "en",
+   "Phalacrognathus muelleri"
+  ],
+  [
+   "commons",
+   "Phalacrognathus muelleri"
+  ]
+ ],
+ "stag_antaeus": [
+  [
+   "ja",
+   "アンタエウスオオクワガタ"
+  ],
+  [
+   "en",
+   "Dorcus antaeus"
+  ]
+ ],
+ "stag_gold": [
+  [
+   "ja",
+   "オウゴンオニクワガタ"
+  ],
+  [
+   "en",
+   "Allotopus rosenbergi"
+  ]
+ ],
+ "stag_europe": [
+  [
+   "ko",
+   "유럽사슴벌레"
+  ],
+  [
+   "en",
+   "Lucanus cervus"
+  ]
+ ],
+ "hercules": [
+  [
+   "ko",
+   "헤라클레스장수풍뎅이"
+  ],
+  [
+   "en",
+   "Hercules beetle"
+  ]
+ ],
+ "morpho": [
+  [
+   "ko",
+   "모르포나비"
+  ],
+  [
+   "en",
+   "Morpho menelaus"
+  ]
+ ],
+ "glasswing": [
+  [
+   "en",
+   "Greta oto"
+  ]
+ ],
+ "goliath": [
+  [
+   "ko",
+   "골리앗꽃무지"
+  ],
+  [
+   "en",
+   "Goliathus"
+  ]
+ ],
+ "titan_beetle": [
+  [
+   "ko",
+   "타이탄하늘소"
+  ],
+  [
+   "en",
+   "Titan beetle"
+  ]
+ ],
+ "harlequin_beetle": [
+  [
+   "en",
+   "Acrocinus longimanus"
+  ]
+ ],
+ "leafcutter_ant": [
+  [
+   "ko",
+   "잎꾼개미"
+  ],
+  [
+   "en",
+   "Leafcutter ant"
+  ]
+ ],
+ "bullet_ant": [
+  [
+   "ko",
+   "총알개미"
+  ],
+  [
+   "en",
+   "Paraponera clavata"
+  ]
+ ],
+ "army_ant": [
+  [
+   "ko",
+   "군대개미"
+  ],
+  [
+   "en",
+   "Eciton burchellii"
+  ]
+ ],
+ "orchid_mantis": [
+  [
+   "ko",
+   "난초사마귀"
+  ],
+  [
+   "en",
+   "Hymenopus coronatus"
+  ]
+ ],
+ "giant_stick": [
+  [
+   "en",
+   "Phobaeticus chani"
+  ],
+  [
+   "en",
+   "Phobaeticus serratipes"
+  ],
+  [
+   "commons",
+   "Phobaeticus"
+  ]
+ ],
+ "atlas_moth": [
+  [
+   "ko",
+   "아틀라스나방"
+  ],
+  [
+   "en",
+   "Attacus atlas"
+  ]
+ ],
+ "lantern_bug": [
+  [
+   "en",
+   "Fulgora laternaria"
+  ]
+ ],
+ "redeye_frog": [
+  [
+   "ko",
+   "붉은눈청개구리"
+  ],
+  [
+   "en",
+   "Agalychnis callidryas"
+  ]
+ ],
+ "poison_frog": [
+  [
+   "en",
+   "Dendrobates tinctorius"
+  ],
+  [
+   "ko",
+   "독화살개구리과"
+  ]
+ ],
+ "goliath_birdeater": [
+  [
+   "ko",
+   "골리앗버드이터"
+  ],
+  [
+   "en",
+   "Goliath birdeater"
+  ]
  ]
 }

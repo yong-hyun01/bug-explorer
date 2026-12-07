@@ -254,6 +254,7 @@ const ICO = {
   wetland: ['................','................','.....B....B.....','.....B..B.B.....','.....g..B.g.....','.....g..g.g.....','GGGGGgGGgGgGGGGG','GGGGGgGGgGgGGGGG','GgGGGGGGGGGgGGGG','GGGGGGrGGGGGGGGG','GGGGGgGGGGGGGgGG','GGGGGGGGGGGGGGGG','bbbbbbbbbbbbbbbb','BBBBBBBBBBBBBBBB','................','................'],
   stream: ['................','gggggggggggggggg','GgGgGgGgGgGgGgGg','gggggggggggggggg','mmmmmmmmmmmmmmmm','mmmmmmmmmmmmmmmm','mmssmmmssmmmssmm','mSSSSmmSSSmSSSSm','mmssmmmssmmmssmm','mmmmmmmmmmmmmmmm','mmmmmmmmmmmmmmmm','mmmmmmmmmmmmmmmm','gggggggggggggggg','GgGgGgGgGgGgGgGg','................','................'],
   sky: ['mmmmmmmmmmmmmmmm','mmmmmmmmmmyymmmm','mmmmmmmmmyyyymmm','mmmwwmmmmyyyymmm','mmwwwwmmmmyymmmm','mwwwwwwmmmmmmmmm','mwwwwwwwwmmmmmmm','mmwwwwwwwmmmmmmm','mmmmmmmmmmmmmmmm','mmmmmmmmmmwwmmmm','mmmmmmmmwwwwwmmm','mmmmmmmwwwwwwwmm','mmmmmmmwwwwwwwmm','mmmmmmmmwwwwwmmm','mmmmmmmmmmmmmmmm','mmmmmmmmmmmmmmmm'],
+  rainforest: ['................','..GGG....GGG....','.GGGGG..GGGGG...','GGGGGGGGGGGGGGG.','GGgGGGGGGgGGGGGG','.GGGGGGGGGGGGGG.','..GGGbbGGGbbGG..','.....bb...bb....','.....bb...bb....','..g..bb.g.bb..g.','.ggg.bb.gg.bbggg','..g.gbbg.g.bbgg.','ggggggggggggggg.','gggggggggggggggg','................','................'],
   bug: ['................','....e......e....','.....e....e.....','......eeee......','.....eeeeee.....','....rrrrrrrr....','...rrerrrrerr...','...rrrrrrrrrr...','...rrrrerrrrr...','..k.rrrrrrrr.k..','...krrerrerrk...','....rrrrrrrr....','.....rrrrrr.....','......rrrr......','................','................'],
 };
 function icon(name) {
@@ -275,7 +276,7 @@ function bugBitmap(id, frame) { // 조명 필터 SVG 를 좌우 반전해 그리
   const c = document.createElement('canvas'); c.width = c.height = 224; c.getContext('2d').drawImage(im, 0, 0, 224, 224); bmpCache.set(k, c); return c;
 }
 const FRAMES = [0, 1, 0, 3]; // 중립 → 앞 → 중립 → 뒤
-const BIG = new Set(['cumulus', 'cirrus', 'altocumulus', 'stratus', 'nimbostratus', 'cumulonimbus', 'sunset_cloud', 'lenticular', 'contrail', 'snow_cloud', 'noctilucent', 'rainbow', 'scorpion', 'slug', 'giant_squid', 'anglerfish', 'jellyfish', 'mole', 'giant_isopod', 'sea_spider', 'tube_worm', 'grub', 'queen_ant', 'golden_ring', 'great_purple', 'mt_swallow', 'blue_band', 'giant_hornet', 'luna_long', 'starfish', 'lugworm', 'rhino', 'rhino_f', 'stag', 'stag_saw', 'stag_king', 'stag_true', 'swallowtail', 'swallowtail2', 'black_sw', 'monarch', 'peacock', 'mantis', 'mantis_big', 'mantis_brown', 'stick', 'waterbug', 'emperor', 'luna', 'locust', 'katydid', 'centipede', 'earthworm', 'hornet', 'hawkmoth', 'cicada_black', 'silkworm', 'swallow_cat']);
+const BIG = new Set(['hercules', 'atlas_moth', 'titan_beetle', 'goliath_birdeater', 'giant_stick', 'morpho', 'cumulus', 'cirrus', 'altocumulus', 'stratus', 'nimbostratus', 'cumulonimbus', 'sunset_cloud', 'lenticular', 'contrail', 'snow_cloud', 'noctilucent', 'rainbow', 'scorpion', 'slug', 'giant_squid', 'anglerfish', 'jellyfish', 'mole', 'giant_isopod', 'sea_spider', 'tube_worm', 'grub', 'queen_ant', 'golden_ring', 'great_purple', 'mt_swallow', 'blue_band', 'giant_hornet', 'luna_long', 'starfish', 'lugworm', 'rhino', 'rhino_f', 'stag', 'stag_saw', 'stag_king', 'stag_true', 'swallowtail', 'swallowtail2', 'black_sw', 'monarch', 'peacock', 'mantis', 'mantis_big', 'mantis_brown', 'stick', 'waterbug', 'emperor', 'luna', 'locust', 'katydid', 'centipede', 'earthworm', 'hornet', 'hawkmoth', 'cicada_black', 'silkworm', 'swallow_cat']);
 const SMALL = new Set(['pavement_ant', 'silverfish', 'woodlouse', 'stone_centipede', 'springtail', 'wireworm', 'burrow_bug', 'purse_spider', 'sea_skater', 'kelp_fly', 'beach_flea', 'barnacle', 'striped_bug', 'hairy_cicada', 'coast_tiger', 'sand_darkling', 'stag_small', 'stag_mini', 'whirligig', 'backswimmer', 'ant', 'ant_red', 'termite', 'ladybug', 'ladybug2', 'ladybug28', 'firefly', 'firefly2', 'strider', 'damselfly', 'mayfly', 'aphid', 'fruitfly', 'mosquito', 'weevil', 'pillbug', 'jumping_spider', 'blue_bf', 'housefly', 'click', 'darkling', 'lacewing']);
 const sizeOf = id => BIG.has(id) ? 112 : SMALL.has(id) ? 72 : 94;
 
@@ -303,6 +304,7 @@ const PLACES = [
   { id: 'rocks', name: '바위틈', hint: '돌 밑과 틈 사이를 봐요', sky: ['#A8D0E8', '#E4F0F8'], nightSky: ['#121A32', '#263258'] },
   { id: 'cave', name: '동굴', hint: '천장과 물웅덩이를 살펴요', sky: ['#1E2230', '#0C0E16'], nightSky: ['#1E2230', '#0C0E16'], dark: true },
   { id: 'desert', name: '사막', hint: '모래 속과 바위 그늘을 봐요', sky: ['#6FB8F0', '#FFE2B0'], nightSky: ['#0E1438', '#2A2E60'] },
+  { id: 'rainforest', name: '열대우림', hint: '큰 잎 뒤와 덩굴을 살펴요', sky: ['#8FD0B0', '#DDF5D2'], nightSky: ['#06141A', '#0E2A28'] },
 ];
 
 // ======================= 저장 =======================
@@ -487,6 +489,7 @@ function draw() {
   if (P.id === 'home') { drawHome(N); drawActors(); return; }
   if (P.id === 'cave') { drawCave(); drawActors(); return; }
   if (P.id === 'desert') { drawDesert(N); drawActors(); return; }
+  if (P.id === 'rainforest') { drawRainforest(N); drawActors(); return; }
   if (P.id === 'river') { drawRiver(N); drawActors(); return; }
   if (P.id === 'valley') { drawValley(N); drawActors(); return; }
   if (P.id === 'wetland') { drawWetland(N); drawActors(); return; }
@@ -940,6 +943,37 @@ function drawDesert(N) {
   { const kx = 700 - cam; if (kx > -40 && kx < W + 40) { ctx.fillStyle = N ? '#B8B0C8' : '#F6EEDC'; ctx.beginPath(); ctx.ellipse(kx, GROUND + 56, 16, 11, 0, 0, 6.3); ctx.fill(); ctx.fillRect(kx - 8, GROUND + 60, 16, 10); ctx.fillStyle = N ? '#2E2A50' : '#A8784A'; ctx.beginPath(); ctx.arc(kx - 6, GROUND + 56, 3.5, 0, 6.3); ctx.arc(kx + 6, GROUND + 56, 3.5, 0, 6.3); ctx.fill(); } }
   if (!N) { ctx.fillStyle = 'rgba(255,200,120,.08)'; ctx.fillRect(0, 0, W, H); } else { ctx.fillStyle = 'rgba(10,15,40,.35)'; ctx.fillRect(0, 0, W, H); }
 }
+function drawRainforest(N) {
+  // 안개 낀 먼 숲: 둥근 수관 실루엣 두 겹 (0.15 / 0.3)
+  const canopy = (speed, base, col, off, k, amp) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, 300); for (let x = 0; x <= W; x += 6) { const wx = x + cam * speed + off; ctx.lineTo(x, base - Math.abs(Math.sin(wx * k)) * amp - Math.abs(Math.sin(wx * k * 2.7 + 1)) * amp * .5); } ctx.lineTo(W, 300); ctx.fill(); };
+  canopy(.15, 150, N ? '#0F2A2A' : '#4E9A6A', 0, .02, 60); canopy(.3, 200, N ? '#0B2020' : '#2E7A4E', 500, .025, 50);
+  const fg = ctx.createLinearGradient(0, 120, 0, 260); fg.addColorStop(0, 'rgba(220,240,230,0)'); fg.addColorStop(1, N ? 'rgba(120,160,160,.18)' : 'rgba(230,245,235,.45)'); ctx.fillStyle = fg; ctx.fillRect(0, 120, W, 140); // 안개
+  // 거대한 나무 줄기 + 판자뿌리 + 이끼 + 흔들리는 덩굴 (0.55)
+  for (let i = 0; i < 9; i++) { const px = ((i * 170 + 60 - cam * .55) % (W + 200) + W + 200) % (W + 200) - 100, tw = 22 + (i % 3) * 8, sway = Math.sin(t * .8 + i) * 6;
+    ctx.fillStyle = N ? '#1A1410' : '#5A3E24'; ctx.beginPath(); ctx.moveTo(px - tw, -30); ctx.lineTo(px + tw, -30); ctx.lineTo(px + tw, 250); ctx.lineTo(px + tw + 26, GROUND + 4); ctx.lineTo(px - tw - 26, GROUND + 4); ctx.lineTo(px - tw, 250); ctx.fill();
+    ctx.fillStyle = N ? '#241C14' : '#7A5634'; ctx.fillRect(px - tw + 6, -30, 6, 290);
+    ctx.fillStyle = N ? '#122418' : '#3F8A2A'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.ellipse(px - tw + 4 + k * 9, 120 + k * 40 + (i * 13) % 30, 6, 4, .5, 0, 6.3); ctx.fill(); }
+    ctx.strokeStyle = N ? '#1E3A24' : '#4E8A3A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px + tw + 10, -30); ctx.quadraticCurveTo(px + tw + 40 + sway, 120, px + tw + 20 + sway, 230); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - tw - 14, -30); ctx.quadraticCurveTo(px - tw - 50 - sway, 100, px - tw - 30 - sway, 190); ctx.stroke();
+    ctx.fillStyle = N ? '#1A3020' : '#5FAE4A'; for (let k = 0; k < 3; k++) { const vy = 60 + k * 70, vx = px + tw + 30 + sway * (vy / 230); ctx.beginPath(); ctx.ellipse(vx, vy, 5, 9, .6, 0, 6.3); ctx.fill(); } // 덩굴 잎
+  }
+  if (!N) { ctx.fillStyle = 'rgba(255,250,200,.13)'; for (let i = 0; i < 4; i++) { const bx = ((i * 310 + 100 - cam * .4) % (W + 200) + W + 200) % (W + 200) - 100; ctx.beginPath(); ctx.moveTo(bx, -30); ctx.lineTo(bx + 60, -30); ctx.lineTo(bx + 150, GROUND); ctx.lineTo(bx + 40, GROUND); ctx.fill(); } } // 나무 사이 햇살
+  // 땅: 어두운 흙과 이끼 더미
+  const gg = ctx.createLinearGradient(0, GROUND - 50, 0, H); gg.addColorStop(0, N ? '#14261A' : '#2E6E34'); gg.addColorStop(1, N ? '#0E1A12' : '#3A4A22'); ctx.fillStyle = gg; ctx.fillRect(0, GROUND - 50, W, H);
+  ctx.fillStyle = N ? '#1A3020' : '#4E9A3A'; for (let i = 0; i < 40; i++) { const px = ((seeded(i + 5000) * WW - cam) % (W + 40) + W + 40) % (W + 40) - 20, py = GROUND - 30 + seeded(i + 5100) * 120; ctx.beginPath(); ctx.ellipse(px, py, 10 + seeded(i + 5200) * 14, 4, 0, 0, 6.3); ctx.fill(); }
+  // 쓰러진 통나무와 버섯
+  for (const lx of [260, 760, 1080]) { const px = lx - cam; if (px < -90 || px > W + 90) continue; ctx.fillStyle = N ? '#2A1C12' : '#6B4A2B'; ctx.beginPath(); ctx.roundRect(px - 70, GROUND + 36, 140, 26, 12); ctx.fill(); ctx.fillStyle = N ? '#3A2A1A' : '#9A6A3A'; ctx.beginPath(); ctx.ellipse(px + 70, GROUND + 49, 8, 13, 0, 0, 6.3); ctx.fill(); ctx.fillStyle = N ? '#5A4A3A' : '#E8A050'; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(px - 40 + k * 18, GROUND + 36, 7, 5, 0, Math.PI, 6.3); ctx.fill(); } }
+  // 앞쪽 큰 잎 (0.85)
+  for (let i = 0; i < 14; i++) { const px = ((i * 115 + 40 - cam * .85) % (W + 160) + W + 160) % (W + 160) - 80, sway = Math.sin(t * 1.2 + i) * 3, big = i % 2 === 0;
+    ctx.save(); ctx.translate(px, GROUND + 60 + (i % 3) * 20); ctx.rotate(-.6 + (i % 4) * .4 + sway * .02);
+    ctx.fillStyle = N ? (i % 3 ? '#143A22' : '#0F2E1C') : (i % 3 ? '#3FA04A' : '#2E8A3C'); ctx.beginPath(); ctx.ellipse(0, -30, big ? 20 : 12, big ? 44 : 30, 0, 0, 6.3); ctx.fill();
+    ctx.strokeStyle = N ? '#1E4A2A' : '#6ABF6A'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -70); for (let k = 1; k < 5; k++) { ctx.moveTo(0, -k * 14); ctx.lineTo(-10, -k * 14 - 8); ctx.moveTo(0, -k * 14); ctx.lineTo(10, -k * 14 - 8); } ctx.stroke();
+    ctx.restore(); }
+  // 낮엔 가는 비, 밤엔 반딧불
+  if (!N) { ctx.strokeStyle = 'rgba(220,240,255,.35)'; ctx.lineWidth = 1; for (let i = 0; i < 40; i++) { const rx = ((i * 53 + t * 40) % W + W) % W, ry = ((i * 97 + t * 420) % H + H) % H; ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 3, ry + 14); ctx.stroke(); } }
+  else for (let i = 0; i < 14; i++) { const fx = ((i * 131 + Math.sin(t * .7 + i) * 30 - cam * .7) % (W + 40) + W + 40) % (W + 40) - 20, fy = 120 + (i * 47) % 200 + Math.sin(t * 1.3 + i * 2) * 10, a = .3 + .7 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = `rgba(200,255,120,${a})`; ctx.beginPath(); ctx.arc(fx, fy, 2.2, 0, 6.3); ctx.fill(); ctx.fillStyle = `rgba(200,255,120,${a * .25})`; ctx.beginPath(); ctx.arc(fx, fy, 7, 0, 6.3); ctx.fill(); }
+  ctx.fillStyle = N ? 'rgba(5,20,20,.4)' : 'rgba(60,140,80,.08)'; ctx.fillRect(0, 0, W, H);
+}
 function drawSkyBits(N, sky) {
   // 해/달/별/구름 (공통)
   const sx = 330 - cam * .1;
@@ -1185,7 +1219,7 @@ function renderStrip() {
 let filter = 'all';
 function renderGrid() {
   const fs = $('filters'); if (!fs.children.length) {
-    [['all', '전체'], ['meadow', '풀밭'], ['forest', '숲'], ['pond', '연못'], ['river', '강'], ['valley', '계곡'], ['wetland', '습지'], ['stream', '하천'], ['yard', '마당'], ['home', '집안'], ['sea', '바다'], ['mountain', '산'], ['sky', '하늘'], ['deepsea', '심해'], ['underground', '땅속'], ['rocks', '바위틈'], ['cave', '동굴'], ['desert', '사막'], ['night', '🌙 밤'], ['rare', '⭐ 희귀'], ['not', '곤충 아님'], ['got', '✅ 잡은 것']].forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (k === filter ? ' on' : ''); c.dataset.k = k; c.textContent = label; c.addEventListener('click', () => { filter = k; [...fs.children].forEach(x => x.classList.toggle('on', x.dataset.k === k)); renderGrid(); }); fs.appendChild(c); });
+    [['all', '전체'], ['meadow', '풀밭'], ['forest', '숲'], ['pond', '연못'], ['river', '강'], ['valley', '계곡'], ['wetland', '습지'], ['stream', '하천'], ['yard', '마당'], ['home', '집안'], ['sea', '바다'], ['mountain', '산'], ['sky', '하늘'], ['deepsea', '심해'], ['underground', '땅속'], ['rocks', '바위틈'], ['cave', '동굴'], ['desert', '사막'], ['rainforest', '열대우림'], ['night', '🌙 밤'], ['rare', '⭐ 희귀'], ['not', '곤충 아님'], ['got', '✅ 잡은 것']].forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (k === filter ? ' on' : ''); c.dataset.k = k; c.textContent = label; c.addEventListener('click', () => { filter = k; [...fs.children].forEach(x => x.classList.toggle('on', x.dataset.k === k)); renderGrid(); }); fs.appendChild(c); });
   }
   const list = BUGS.filter(b => filter === 'all' || (filter === 'night' ? b.time !== 'day' : filter === 'rare' ? b.rare === 2 : filter === 'not' ? b.notInsect : filter === 'got' ? S.caught[b.id] : b.place.includes(filter)));
   const grid = $('grid'); grid.innerHTML = '';
