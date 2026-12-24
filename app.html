@@ -187,6 +187,38 @@ img.px{image-rendering:pixelated}
 .zone-btn{font:inherit;font-size:11px;font-weight:800;padding:4px 8px;border:1px solid #e0d3ad;border-radius:10px;background:#fff8e8;color:#705d3c;cursor:pointer;white-space:nowrap}
 .zone-btn.on{background:#3b8c69;color:white;border-color:#327654}
 @media(max-width:480px){.place .map-thumb{width:30px;height:23px}.zone-nav{gap:4px;padding:2px 4px 5px}.zone-btn{padding:3px 6px}}
+
+/* Thumb-friendly analog controls */
+.pad{padding:10px 14px 12px;gap:10px;flex:none;min-width:0;align-items:center;touch-action:manipulation}
+.stick-zone{width:clamp(112px,35vw,146px);height:132px;flex:0 0 auto;position:relative;display:grid;place-items:center;touch-action:none;cursor:grab}
+.stick-zone:active{cursor:grabbing}
+.stick-guide{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#627453;font-weight:800;font-size:10px;pointer-events:none}
+.joy-base{position:relative;width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 42% 34%,#f7f9e9 0,#e0edce 50%,#d0dfb7 100%);border:3px solid #fff;box-shadow:inset 0 0 0 2px #b2c596,inset 0 -8px 13px #58744718,0 5px 0 #b5c69b,0 8px 12px #47652a26;pointer-events:none;--jx:0px;--jy:0px}
+.joy-base::before{content:"";position:absolute;inset:14px;border:1px dashed #78975666;border-radius:50%}
+.joy-arrow{position:absolute;font-size:10px;font-weight:900;color:#577345b0;line-height:1}
+.joy-arrow.up{top:5px;left:50%;transform:translateX(-50%)}
+.joy-arrow.down{bottom:5px;left:50%;transform:translateX(-50%)}
+.joy-arrow.left{left:5px;top:50%;transform:translateY(-50%)}
+.joy-arrow.right{right:5px;top:50%;transform:translateY(-50%)}
+.joy-thumb{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;transform:translate(calc(-50% + var(--jx)),calc(-50% + var(--jy)));background:radial-gradient(circle at 36% 30%,#95ce79,#508f39 71%,#35702b);border:3px solid #fcffef;box-shadow:0 4px 0 #2b6229,0 5px 11px #38551e70;transition:transform .12s ease-out}
+.joy-base.active .joy-thumb{transition:none}
+.joy-thumb::after{content:"";position:absolute;inset:10px;border-radius:50%;border:1px solid #d6f0bba0}
+.scene-joystick{position:absolute;z-index:3;width:94px;height:94px;transform:translate(-50%,-50%);opacity:.83;background:#e9f4d2bb;box-shadow:inset 0 0 0 2px #d1dfb9aa,0 4px 12px #0004;border-color:#ffffffbb;pointer-events:none}
+.scene-joystick[hidden]{display:none}
+.scene-joystick .joy-thumb{width:43px;height:43px}
+.acts{align-items:center;gap:10px;flex:0 0 auto;touch-action:manipulation}
+.jumpb,.catch{touch-action:none;position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;pointer-events:auto}
+.jumpb{width:clamp(62px,17vw,74px);height:clamp(62px,17vw,74px);font-size:16px}
+.catch{width:clamp(80px,23vw,96px);height:clamp(80px,23vw,96px);font-size:21px}
+.jumpb[hidden]{display:none!important}
+.action-icon{font-family:system-ui,sans-serif;font-size:19px;line-height:1}
+.acts.free .catch{width:96px;height:96px}
+@media(max-width:340px){.pad{padding:9px 9px 11px;gap:7px}.stick-zone{height:120px}.joy-base:not(.scene-joystick){width:100px;height:100px}.joy-thumb{width:45px;height:45px}.acts{gap:8px}.jumpb{font-size:15px}.catch{font-size:19px}}
+@media (orientation:landscape) and (min-width:560px) and (max-height:520px){
+.pad{position:absolute;left:0;right:0;bottom:0;z-index:4;grid-area:auto;align-self:auto;margin:0;padding:0 max(12px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:none;pointer-events:none}
+.stick-zone,.acts{pointer-events:auto}.stick-zone{height:112px;width:120px}.joy-base:not(.scene-joystick){width:96px;height:96px;opacity:.89}.stick-guide{color:#fff;text-shadow:0 1px 4px #263b22}
+.jumpb{width:65px;height:65px;font-size:15px}.catch,.acts.free .catch{width:80px;height:80px;font-size:18px}.acts{gap:10px;padding-bottom:3px}.side{padding-bottom:100px}
+}
 </style>
 
 <div class="phone" id="phone">
@@ -196,15 +228,15 @@ img.px{image-rendering:pixelated}
     <div class="prog"><span id="progText">0/0</span><span class="bar"><i id="progBar" style="width:0%"></i></span><button class="snd" id="sndBtn" title="소리">🔊</button></div>
   </div>
   <div class="scene" id="scene">
-    <canvas id="cv"></canvas>
+    <canvas id="cv" aria-label="탐험 화면: 터치 후 드래그하여 이동"></canvas><div class="joy-base scene-joystick" id="sceneJoy" aria-hidden="true" hidden><span class="joy-arrow up">▲</span><span class="joy-arrow down">▼</span><span class="joy-arrow left">◀</span><span class="joy-arrow right">▶</span><span class="joy-thumb"></span></div>
     <div class="label"><span id="placeName">풀밭</span><small id="placeHint"></small></div>
     <button class="daynight" id="dayBtn">☀️ 낮</button>
-    <div class="hint" id="hint">키패드를 짧게 톡톡 눌러 살금살금 다가간 뒤 잡기 버튼! 오래 달리면 도망가요</div>
+    <div class="hint" id="hint">왼쪽 조이스틱이나 화면을 밀어서 이동! 살살 밀면 천천히 다가가요</div>
     <div class="map" id="map"><i id="mapView"></i></div>
   </div>
   <div class="pad" id="pad">
-    <div class="dpad"><button class="l" data-k="l">◀</button><button class="u" data-k="u" id="btnU">▲</button><button class="d" data-k="d" id="btnD">▼</button><button class="r" data-k="r">▶</button></div>
-    <div class="acts"><button class="jumpb" data-k="j" id="btnJ">점프</button><button class="catch" data-k="a" id="btnA">잡기<small>휘두르기</small></button></div>
+    <div class="stick-zone" id="stickZone" aria-label="방향 조이스틱: 누른 채 원하는 방향으로 드래그"><div class="joy-base" id="joyBase" aria-hidden="true"><span class="joy-arrow up">▲</span><span class="joy-arrow down">▼</span><span class="joy-arrow left">◀</span><span class="joy-arrow right">▶</span><span class="joy-thumb"></span></div><span class="stick-guide">밀어서 이동</span></div>
+    <div class="acts"><button class="jumpb" data-k="j" id="btnJ" aria-label="점프"><span class="action-icon" aria-hidden="true">↑</span>점프</button><button class="catch" data-k="a" id="btnA" aria-label="잠자리채 휘두르기"><span class="action-icon" aria-hidden="true">◎</span>잡기<small>휘두르기</small></button></div>
   </div>
   <div class="side" id="side">
   <div class="places" id="places"></div><nav class="zone-nav" id="zoneNav" aria-label="지역 내 서식지" hidden></nav>
@@ -216,7 +248,7 @@ img.px{image-rendering:pixelated}
     <div class="view recent" id="v-ex">
       <h4>방금 잡은 곤충 <span id="todayCnt" style="font-family:var(--body);font-size:12px;font-weight:700"></span></h4>
       <div class="strip" id="strip"></div>
-      <div class="empty" id="stripEmpty">아직 잡은 곤충이 없어요. 키패드로 다가가서 잡아 보세요!</div>
+      <div class="empty" id="stripEmpty">아직 잡은 곤충이 없어요. 조이스틱으로 다가가서 잡아 보세요!</div>
     </div>
     <div class="view dex" id="v-dex" hidden>
       <div class="dexHead"><h4>곤충 도감 <span id="dexCnt"></span></h4><button class="resetBtn" id="resetBtn">🗑️ 초기화</button></div>
@@ -459,12 +491,12 @@ function tick() {
   const now = performance.now() / 1000, dt = Math.min(.1, now - last); last = now; t += dt;
   // 탐험가 조작: 입력 방향으로 가속하고, 손을 떼면 미끄러지듯 감속한다 (물속·하늘은 더 둥실하게)
   const free = isFree(), spd = heroMoveSpeed(S.place);
-  const ix = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), iy = (keys.d ? 1 : 0) - (keys.u ? 1 : 0);
+  const movement=movementInput(), ix=movement.x, iy=movement.y;
   const accel = free ? 5 : 13, damp = free ? 3 : 15;
   player.vx += (ix * spd - player.vx) * Math.min(1, (ix ? accel : damp) * dt); if (!ix && Math.abs(player.vx) < 2) player.vx = 0;
   if (ix) {
-    if (ix !== player.dir && Math.abs(player.vx) > 70 && player.y === 0 && !free) { player.skid = .25; for (let i = 0; i < 6; i++) puffs.push({ x: player.x + player.dir * 8, y: player.gy, vx: player.dir * rnd(40, 110), vy: rnd(-60, -10), t: 0, life: .45, s: rnd(2, 4), c: 'rgba(120,90,60,.45)' }); } // 급방향전환: 흙먼지 튀김
-    player.dir = ix;
+    if (Math.sign(ix) !== player.dir && Math.abs(player.vx) > 70 && player.y === 0 && !free) { player.skid = .25; for (let i = 0; i < 6; i++) puffs.push({ x: player.x + player.dir * 8, y: player.gy, vx: player.dir * rnd(40, 110), vy: rnd(-60, -10), t: 0, life: .45, s: rnd(2, 4), c: 'rgba(120,90,60,.45)' }); } // 급방향전환: 흙먼지 튀김
+    player.dir = Math.sign(ix);
   }
   const nx = clamp(player.x + player.vx * dt, 30, WW - 30); if (nx !== player.x + player.vx * dt) player.vx = 0; player.x = nx;
   if (traverseRegion(ix)) { requestAnimationFrame(tick); return; }
@@ -479,12 +511,12 @@ function tick() {
   else {
     player.vgy += (iy * spd * .7 - player.vgy) * Math.min(1, (iy ? accel : damp) * dt); if (!iy && Math.abs(player.vgy) < 2) player.vgy = 0;
     if (player.y === 0 && player.vgy) { player.gy = clamp(player.gy + player.vgy * dt, GROUND - 30, GROUND + 70); if (Math.abs(player.vgy) > 12) player.moving = true; }
-    if (keys.j && player.y === 0 && player.vy === 0 && pose.jumpPrep <= 0) pose.jumpPrep = .08; // 점프: 바로 뜨지 않고 0.08초 무릎을 굽힌 뒤 도약 (updatePose)
+    if (actionRequested("j") && player.y === 0 && player.vy === 0 && pose.jumpPrep <= 0) { consumeAction("j"); pose.jumpPrep = .08; } // 점프: 바로 뜨지 않고 0.08초 무릎을 굽힌 뒤 도약 (updatePose)
     if (player.y < 0 || player.vy) { player.vy += 1150 * dt; player.y = Math.min(0, player.y + player.vy * dt); if (player.y === 0) { player.vy = 0; if (player.air) { player.air = false; player.land = .18; for (let i = 0; i < 10; i++) { const a = rnd(0, 6.28), v = rnd(40, 110); puffs.push({ x: player.x + Math.cos(a) * 6, y: player.gy, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .25 - 20, t: 0, life: .5, s: rnd(2, 4), c: 'rgba(120,90,60,.5)' }); } } } if (player.vy) player.moving = true; } // 착지: 사방으로 퍼지는 먼지
     if (player.moving && player.y === 0) { player.dustT -= dt; if (player.dustT <= 0) { player.dustT = .2 - speedK * .08; puffs.push({ x: player.x - player.dir * 10, y: player.gy + rnd(-2, 2), vx: -player.dir * (20 + speedK * 40), vy: rnd(-30, -10), t: 0, life: .45, s: 2 + speedK * 2, c: 'rgba(120,90,60,.4)' }); } }
   }
   player.skid = Math.max(0, player.skid - dt);
-  player.runT = player.moving ? player.runT + dt : 0;
+  player.runT = player.moving && Math.hypot(player.vx,free?player.vfy:player.vgy/.7)>spd*.58 ? player.runT+dt : 0;
   player.happy = Math.max(0, player.happy - dt); player.oops = Math.max(0, player.oops - dt); player.land = Math.max(0, player.land - dt);
   player.blinkT -= dt; if (player.blinkT <= 0) { player.blink = .12; player.blinkT = rnd(2, 4.5); } player.blink = Math.max(0, player.blink - dt);
   if (free && player.moving && Math.random() < .25) puffs.push({ x: player.x - player.dir * 8, y: player.py - 40, vx: rnd(-10, 10), vy: -50, t: 0, life: 1.1, s: rnd(2, 5), c: placeOf().fly ? 'rgba(255,255,255,.9)' : 'rgba(200,230,255,.75)' });
@@ -492,7 +524,7 @@ function tick() {
   updateHeroMotion(dt);
   camTarget = clamp(player.x - W / 2 + player.vx * .3, 0, WW - W); // 가는 방향을 조금 앞서 본다
   if (player.swing > 0) player.swing -= dt; if (player.cd > 0) player.cd -= dt;
-  if (keys.a && player.cd <= 0) swingNet();
+  if (actionRequested("a") && player.cd <= 0) { consumeAction("a"); swingNet(); }
   cam += (camTarget - cam) * Math.min(1, dt * 10);
   spawnT -= dt;
   if (spawnT <= 0 && bugs.filter(x => !x.leave).length < 6) { spawn(); spawnT = rnd(1.0, 2.2); }
@@ -1374,63 +1406,94 @@ function swingNet() {
 const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', KeyA: 'l', KeyD: 'r', KeyW: 'u', KeyS: 'd', Space: 'j', KeyX: 'j', Enter: 'a', KeyZ: 'a', KeyJ: 'a', KeyK: 'j', NumpadEnter: 'a' };
 const keyOf = e => KEYMAP[e.code] || ({ ' ': 'j', Enter: 'a', z: 'a', Z: 'a', x: 'j', X: 'j', a: 'l', d: 'r', w: 'u', s: 'd', A: 'l', D: 'r', W: 'u', S: 'd', 'ㅁ': 'l', 'ㅇ': 'r', 'ㅈ': 'u', 'ㄴ': 'd', 'ㅋ': 'a', 'ㅌ': 'j' })[e.key];
 // Track each physical key and pointer independently so overlapping inputs do not cancel each other.
-const heldInputs = new Map();
-const keyboardSource = e => 'key:' + (e.code && e.code !== 'Unidentified' ? e.code : e.key.toLowerCase());
-const pointerSource = e => 'pointer:' + e.pointerId;
-function refreshInput(k) {
-  keys[k] = [...heldInputs.values()].includes(k);
-  document.querySelector(`#pad [data-k="${k}"]`)?.classList.toggle('on', keys[k]);
-}
-function holdInput(source, k) {
-  const previous = heldInputs.get(source);
-  heldInputs.set(source, k);
-  if (previous && previous !== k) refreshInput(previous);
-  refreshInput(k);
-}
-function releaseInput(source) {
-  const k = heldInputs.get(source);
-  if (!k) return;
-  heldInputs.delete(source);
-  refreshInput(k);
-}
-function clearInputs() {
-  heldInputs.clear();
-  for (const k in keys) keys[k] = false;
-  document.querySelectorAll('#pad .on').forEach(b => b.classList.remove('on'));
-}
-window.addEventListener('keydown', e => {
-  const k = keyOf(e);
-  if (!k || !$('modal').hidden) return;
-  e.preventDefault();
-  holdInput(keyboardSource(e), k);
-});
-window.addEventListener('keyup', e => releaseInput(keyboardSource(e)));
-window.addEventListener('blur', clearInputs);
-document.querySelectorAll('#pad [data-k]').forEach(btn => {
-  const k = btn.dataset.k;
-  const on = e => {
-    if (!$('modal').hidden || e.button !== 0) return;
-    e.preventDefault();
-    holdInput(pointerSource(e), k);
-    try { btn.setPointerCapture(e.pointerId); } catch (_) {}
-  };
-  const off = e => releaseInput(pointerSource(e));
-  btn.addEventListener('pointerdown', on);
-  btn.addEventListener('pointerup', off);
-  btn.addEventListener('pointercancel', off);
-  btn.addEventListener('lostpointercapture', off);
-  btn.addEventListener('contextmenu', e => e.preventDefault());
-});
-cv.addEventListener('pointerdown', e => { e.preventDefault(); toast('아래 키패드로 움직이고 잡기 버튼으로 휘둘러요!'); });
-// 길게 누르기·드래그·확대 막기 (터치 기기)
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('dragstart', e => e.preventDefault());
-document.addEventListener('selectstart', e => e.preventDefault());
-document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-document.addEventListener('touchstart', e => { if (e.touches.length > 1 || e.target.closest('#pad, .scene canvas')) e.preventDefault(); }, { passive: false }); // 버튼(낮밤 등)은 제외해야 click 이 살아남음
-let lastTap = 0; document.addEventListener('touchend', e => { const now = Date.now(); if (now - lastTap < 320 && !e.target.closest('button, .card, .tab, .chip')) e.preventDefault(); lastTap = now; }, { passive: false });
 
+const heldInputs=new Map(), queuedUntil={a:0,j:0};
+const joystick={id:null,surface:null,originX:0,originY:0,radius:40,x:0,y:0};
+const keyboardSource=e=>'key:'+(e.code&&e.code!=='Unidentified'?e.code:e.key.toLowerCase());
+const pointerSource=e=>'pointer:'+e.pointerId;
+function refreshInput(k){
+  keys[k]=[...heldInputs.values()].includes(k);
+  document.querySelector('#pad [data-k="'+k+'"]')?.classList.toggle('on',keys[k]);
+}
+function holdInput(source,k){
+  const old=heldInputs.get(source),wasHeld=keys[k];heldInputs.set(source,k);
+  if(old&&old!==k)refreshInput(old);refreshInput(k);
+  if(!wasHeld&&(k==='a'||k==='j'))queuedUntil[k]=performance.now()+220;
+}
+function releaseInput(source){const k=heldInputs.get(source);if(!k)return;heldInputs.delete(source);refreshInput(k);}
+const actionRequested=k=>keys[k]||queuedUntil[k]>performance.now();
+const consumeAction=k=>{queuedUntil[k]=0;};
+function movementInput(){
+  let x=(keys.r?1:0)-(keys.l?1:0)+joystick.x,y=(keys.d?1:0)-(keys.u?1:0)+joystick.y;
+  const len=Math.hypot(x,y);if(len>1){x/=len;y/=len;}return{x,y};
+}
+function paintJoystick(dx=0,dy=0,active=false){
+  for(const base of [$('joyBase'),$('sceneJoy')]){
+    base.style.setProperty('--jx',dx.toFixed(1)+'px');base.style.setProperty('--jy',dy.toFixed(1)+'px');base.classList.toggle('active',active);
+  }
+}
+function moveJoystick(e){
+  if(joystick.id!==e.pointerId)return;if(e.cancelable)e.preventDefault();
+  const dx=e.clientX-joystick.originX,dy=e.clientY-joystick.originY,len=Math.hypot(dx,dy),r=joystick.radius,dead=6;
+  const capped=Math.min(len,r), mag=len<=dead?0:Math.min(1,(len-dead)/(r-dead));
+  joystick.x=len?dx/len*mag:0;joystick.y=len?dy/len*mag:0;
+  paintJoystick(len?dx/len*capped:0,len?dy/len*capped:0,true);
+}
+function startJoystick(e,surface){
+  if(!$('modal').hidden||joystick.id!==null||(e.pointerType==='mouse'&&e.button!==0))return;
+  if(e.cancelable)e.preventDefault();joystick.id=e.pointerId;joystick.surface=surface;
+  const ring=$('joyBase').getBoundingClientRect();joystick.radius=Math.max(30,Math.min(44,ring.width*.38));
+  if(surface===cv){
+    joystick.originX=e.clientX;joystick.originY=e.clientY;
+    const scene=$('scene').getBoundingClientRect();
+    $('sceneJoy').style.left=(e.clientX-scene.left-$('scene').clientLeft)+'px';
+    $('sceneJoy').style.top=(e.clientY-scene.top-$('scene').clientTop)+'px';$('sceneJoy').hidden=false;
+  }else{joystick.originX=ring.left+ring.width/2;joystick.originY=ring.top+ring.height/2;}
+  try{surface.setPointerCapture?.(e.pointerId)}catch(_){}moveJoystick(e);
+}
+function endJoystick(pointerId=null){
+  if(joystick.id===null||(pointerId!==null&&joystick.id!==pointerId))return;
+  const surface=joystick.surface,id=joystick.id;
+  joystick.id=null;joystick.surface=null;joystick.x=0;joystick.y=0;$('sceneJoy').hidden=true;paintJoystick();
+  try{if(surface?.hasPointerCapture?.(id))surface.releasePointerCapture(id)}catch(_){}
+}
+function clearInputs(){
+  heldInputs.clear();endJoystick();queuedUntil.a=0;queuedUntil.j=0;
+  for(const k in keys)keys[k]=false;document.querySelectorAll('#pad .on').forEach(b=>b.classList.remove('on'));
+}
+window.addEventListener('keydown',e=>{const k=keyOf(e);if(!k||!$('modal').hidden)return;e.preventDefault();holdInput(keyboardSource(e),k);});
+window.addEventListener('keyup',e=>releaseInput(keyboardSource(e)));
+window.addEventListener('blur',clearInputs);
+for(const surface of [$('stickZone'),cv]){
+  surface.addEventListener('pointerdown',e=>startJoystick(e,surface));surface.addEventListener('lostpointercapture',e=>endJoystick(e.pointerId));
+}
+window.addEventListener('pointermove',moveJoystick,{passive:false});
+const releasePointer=e=>{endJoystick(e.pointerId);releaseInput(pointerSource(e));};
+window.addEventListener('pointerup',releasePointer);window.addEventListener('pointercancel',releasePointer);
+document.querySelectorAll('#pad [data-k]').forEach(btn=>{
+  const k=btn.dataset.k;
+  btn.addEventListener('pointerdown',e=>{if(!$('modal').hidden||btn.hidden||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();holdInput(pointerSource(e),k);try{btn.setPointerCapture(e.pointerId)}catch(_){}});
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(name,releasePointer);
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+});
+// Avoid cancelling unrelated document touches. Only game controls use touch-action:none.
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>{if(e.target.closest?.('#pad,.scene'))e.preventDefault()},{passive:false});
+// Touch-only browser fallback; Pointer Events are the primary input path.
+if(!window.PointerEvent){
+  const pointerFrom=(t,e)=>({pointerId:t.identifier+1,pointerType:'touch',button:0,clientX:t.clientX,clientY:t.clientY,cancelable:e.cancelable,preventDefault:()=>e.preventDefault()});
+  for(const surface of [$('stickZone'),cv]){
+    surface.addEventListener('touchstart',e=>{for(const t of e.changedTouches)startJoystick(pointerFrom(t,e),surface)},{passive:false});
+    surface.addEventListener('touchmove',e=>{for(const t of e.changedTouches)moveJoystick(pointerFrom(t,e))},{passive:false});
+    for(const name of ['touchend','touchcancel'])surface.addEventListener(name,e=>{for(const t of e.changedTouches)releasePointer(pointerFrom(t,e))},{passive:false});
+  }
+  for(const btn of document.querySelectorAll('#pad [data-k]')){
+    btn.addEventListener('touchstart',e=>{if(!$('modal').hidden||btn.hidden)return;e.preventDefault();for(const t of e.changedTouches)holdInput(pointerSource(pointerFrom(t,e)),btn.dataset.k)},{passive:false});
+    for(const name of ['touchend','touchcancel'])btn.addEventListener(name,e=>{for(const t of e.changedTouches)releasePointer(pointerFrom(t,e))},{passive:false});
+  }
+}
 // ======================= 잡았을 때 =======================
 function caught(b) {
   const first = !S.caught[b.id];
@@ -1530,7 +1593,7 @@ function renderScene() {
   if(i<r.places.length-1) next.push(placeById(r.places[i+1]).name+' →');
   $('placeHint').textContent=p.hint+(next.length?' | '+next.join(' · '):'');
   $('dayBtn').textContent=S.night?'🌙 밤':'☀️ 낮';
-  $('dayBtn').hidden=!!p.dark; $('btnJ').hidden=!!p.free;
+  $('dayBtn').hidden=!!p.dark; $('btnJ').hidden=!!p.free; $('btnJ').parentElement.classList.toggle('free',!!p.free);
 }
 function renderStrip() {
   const st = $('strip'); st.innerHTML = ''; $('stripEmpty').hidden = S.recent.length > 0;
@@ -1566,7 +1629,7 @@ const scroller = $('scroller');
 function setPH() { document.documentElement.style.setProperty('--ph', $('phone').clientHeight + 'px'); }
 new ResizeObserver(setPH).observe($('phone')); setPH();
 const landscapeMQ = matchMedia('(orientation: landscape) and (min-width: 560px)');
-function onOrient() { if (landscapeMQ.matches) scroller.scrollTo({ top: 0, behavior: 'auto' }); setTimeout(() => { resize(); setPH(); }, 120); }
+function onOrient() { clearInputs(); if (landscapeMQ.matches) scroller.scrollTo({ top: 0, behavior: 'auto' }); setTimeout(() => { resize(); setPH(); }, 120); }
 landscapeMQ.addEventListener ? landscapeMQ.addEventListener('change', onOrient) : landscapeMQ.addListener(onOrient);
 window.addEventListener('orientationchange', onOrient);
 
@@ -1582,7 +1645,7 @@ $('dayBtn').addEventListener('click', () => { S.night = !S.night; bugs = []; spa
 $('sndBtn').addEventListener('click', () => { S.sound = !S.sound; save(); renderHud(); beep(SND.tap); });
 document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => { const same = tb.classList.contains('on'); showView(tb.dataset.v); beep(SND.tap); if (tb.dataset.v === 'ex' && same) scroller.scrollTo({ top: 0 }); else if (tb.dataset.v === 'dex') scroller.scrollTo({ top: tb.parentElement.offsetTop }); }));
 requestAnimationFrame(tick);
-window.__dbg = { bugs: () => bugs, time: () => t, cam: () => cam, player, keys, swing: swingNet, pose, url: bugURL, box: bugBox, ids: () => BUGS.map(b => b.id), art: () => ({newSpecies:Object.keys(SPECIES_ART), premium:BUGS.filter(b=>!!(SPECIES_ART[b.id] || premiumBugURL(b.id,0))).map(b=>b.id)}), region: () => ({id:regionOf(S.place).id,place:S.place,all:REGIONS.map(r=>({id:r.id,places:r.places.slice()})),spawnable:spawnable().map(b=>b.id)}), heroAnimation: () => selectHeroSprite(S.place,{phase:bMotionPhase,swing:player.swing,prep:pose.jumpPrep,y:player.y,vy:player.vy,land:player.land,moving:player.moving,runT:player.runT,speed:Math.hypot(player.vx,player.vgy)}) };
+window.__dbg = { bugs: () => bugs, time: () => t, cam: () => cam, player, keys, controls: () => ({...movementInput(), pointerId:joystick.id, joystickX:joystick.x, joystickY:joystick.y}), swing: swingNet, pose, url: bugURL, box: bugBox, ids: () => BUGS.map(b => b.id), art: () => ({newSpecies:Object.keys(SPECIES_ART), premium:BUGS.filter(b=>!!(SPECIES_ART[b.id] || premiumBugURL(b.id,0))).map(b=>b.id)}), region: () => ({id:regionOf(S.place).id,place:S.place,all:REGIONS.map(r=>({id:r.id,places:r.places.slice()})),spawnable:spawnable().map(b=>b.id)}), heroAnimation: () => selectHeroSprite(S.place,{phase:bMotionPhase,swing:player.swing,prep:pose.jumpPrep,y:player.y,vy:player.vy,land:player.land,moving:player.moving,runT:player.runT,speed:Math.hypot(player.vx,player.vgy)}) };
 setTimeout(() => { $('hint').style.opacity = 0; }, 7000);
 })();
 </script>
