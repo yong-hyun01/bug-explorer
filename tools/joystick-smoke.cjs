@@ -18,6 +18,11 @@ const html=fs.readFileSync('index.html','utf8');[...html.matchAll(/<script(?:\s[
  await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
  await send('Page.navigate',{url:(process.env.GAME_URL || 'http://127.0.0.1:8032/index.html')+'?joystick-test='+Date.now()});for(let i=0;i<90;i++){await wait(250);if(await ev('typeof window.__dbg?.controls==="function"'))break}
  assert(await ev('typeof window.__dbg?.controls==="function"'));
+ const decode=await ev(`(async()=>{const body=await fetch(location.href).then(r=>r.text());const src=body.split('const HERO_B_ATLASES = ')[1].split(/\\r?\\n/)[0].replace(/;$/,'');const a=JSON.parse(src);return Promise.all(Object.entries(a).map(async ([key,value])=>{const img=new Image();img.src=value.src;await img.decode();return [key,img.naturalWidth,img.naturalHeight,value.anchors.length]}))})()`);
+ assert.equal(decode.length,8);for(const row of decode){assert.deepStrictEqual(row.slice(1),[896,448,8])};console.log('Photo poodle: all 8 atlases decoded PASS',JSON.stringify(decode));
+ for(const [region,expected] of [['sky','sky'],['deepsea','deepsea'],['freshwater','river'],['subterranean','underground']]){await ev('document.querySelector("[data-region='+region+']").click()');await wait(200);assert.equal(await ev('__dbg.heroAnimation().key'),expected);console.log(region+' poodle state PASS')};
+ await ev('document.querySelector("[data-region=meadow]").click()');await wait(200);
+
  await ev('document.getElementById("sndBtn").click()');
  let r=await getLayout();checkLayout(r);console.log('390px portrait layout PASS',JSON.stringify({stick:r.stick.w,jump:r.jump.w,catch:r.catch.w}));
  const pos=()=>ev('({x:__dbg.player.x,gy:__dbg.player.gy,py:__dbg.player.py,y:__dbg.player.y,dir:__dbg.player.dir,cd:__dbg.player.cd,swing:__dbg.player.swing,c:__dbg.controls(),keys:{...__dbg.keys}})');

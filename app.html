@@ -849,7 +849,7 @@ function updatePose(dt) {
   if (P.jumpPrep > 0) { P.jumpPrep -= dt; if (P.jumpPrep <= 0 && player.y === 0 && player.vy === 0) { player.vy = -460; player.air = true; P.stretch = .1; beep(SND.tap); for (let i = 0; i < 5; i++) puffs.push({ x: player.x + rnd(-10, 10), y: player.gy, vx: rnd(-50, 50), vy: rnd(-30, 0), t: 0, life: .4, s: 3, c: 'rgba(120,90,60,.5)' }); } }
   P.stretch = Math.max(0, P.stretch - dt);
 }
-// 탐험가: 후드 재킷을 입은 시바견. 머리가 크고 몸이 짧고 통통한 비율. 먼 손이 잠자리채 손잡이를 쥐고 가까운 손은 IK 로 손잡이를 받친다.
+// 탐험가: 후드 재킷을 입은 초코푸들. 머리가 크고 몸이 짧고 통통한 비율. 먼 손이 잠자리채 손잡이를 쥐고 가까운 손은 IK 로 손잡이를 받친다.
 // 심해에서는 마스크·오리발, 하늘에서는 풍선. 자세는 pose 에서 읽는다 (발밑 원점, 오른쪽을 보는 기준, 위가 음수)
 const HB = { hip: -25, sh: -49, thigh: 11, shin: 10, up: 11, fore: 10 }, GRIP_D = 15; // 뼈 길이, 가까운 손이 잡는 손잡이 위치(먼 손에서 채 쪽으로)
 const fk = (x0, y0, a1, l1, a2, l2) => { const kx = x0 + Math.sin(a1) * l1, ky = y0 + Math.cos(a1) * l1; return [kx, ky, kx + Math.sin(a1 + a2) * l2, ky + Math.cos(a1 + a2) * l2]; };
@@ -966,7 +966,7 @@ function drawPlayer() {
   const happy = player.happy > 0, oops = player.oops > 0 && !happy, hop = happy ? Math.abs(Math.sin(t * 12)) * 8 : 0;
   const sq = player.land > 0 ? 1 + player.land * 1.3 : P.stretch > 0 ? 1 - P.stretch * 1.1 : (player.y < 0 ? 0.96 : 1);
   const sh = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
-  const fur = '#EAA064', furL = '#FFF0D5', dark = '#3B2A26', jacket = dive ? '#2E7DA8' : '#458E80', jacketD = dive ? '#245C78' : '#2D6057', wrap = '#D9BE96', shoe = '#503C32', red = '#E88A48', bagC = '#AD7847';
+  const fur = '#54443E', furL = '#94806E', dark = '#3B2A26', jacket = dive ? '#2E7DA8' : '#458E80', jacketD = dive ? '#245C78' : '#2D6057', wrap = '#D9BE96', shoe = '#503C32', red = '#E88A48', bagC = '#AD7847';
   const seg = (ax, ay, bx, by, w, c) => { ctx.lineCap = 'round'; ctx.strokeStyle = dark; ctx.lineWidth = w + 2.4; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.strokeStyle = sh(c, .8); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.strokeStyle = sh(c, 1.1); ctx.lineWidth = w * .38; ctx.beginPath(); ctx.moveTo(ax - w * .2, ay); ctx.lineTo(bx - w * .2, by); ctx.stroke(); };
   const limb = (x0, y0, a1, l1, a2, l2, w1, w2, c1, c2) => { const [kx, ky, ex, ey] = fk(x0, y0, a1, l1, a2, l2); seg(kx, ky, ex, ey, w2, c2); seg(x0, y0, kx, ky, w1, c1); return [kx, ky, ex, ey]; };
   const bandage = (ex, ey, hx, hy) => { ctx.strokeStyle = sh(wrap, .62); ctx.lineWidth = 1; for (let i = 1; i <= 3; i++) { const k = i / 4, px = ex + (hx - ex) * k, py = ey + (hy - ey) * k; ctx.beginPath(); ctx.moveTo(px - 3.2, py); ctx.lineTo(px + 3.2, py); ctx.stroke(); } };
@@ -993,9 +993,8 @@ function drawPlayer() {
   }
   // ---- 골반 그룹: 꼬리와 다리는 골반 회전(hip)을 따른다 ----
   ctx.save(); ctx.translate(0, HIP); ctx.rotate(P.hip); ctx.translate(0, -HIP);
-  ctx.save(); ctx.translate(-15, HIP - 5); ctx.rotate(P.tail); // 말려 올라간 시바 꼬리
-  ctx.strokeStyle = dark; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-13, -10, -7, -21); ctx.quadraticCurveTo(-1, -28, 5, -19); ctx.stroke();
-  ctx.strokeStyle = fur; ctx.lineWidth = 9.4; ctx.stroke(); ctx.strokeStyle = furL; ctx.lineWidth = 4.4; ctx.beginPath(); ctx.moveTo(-7, -15); ctx.quadraticCurveTo(-3, -23, 5, -19); ctx.stroke();
+  ctx.save(); ctx.translate(-15, HIP - 5); ctx.rotate(P.tail); // 초코푸들 솜뭉치 꼬리
+  ctx.strokeStyle=dark; ctx.lineWidth=8; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(-12,-4,-13,-13); ctx.stroke(); ctx.strokeStyle=fur;ctx.lineWidth=6;ctx.stroke();ctx.fillStyle=fur;ctx.strokeStyle=dark;ctx.lineWidth=1.5;for(const [px,py,rr] of [[-11,-15,8],[-16,-12,6],[-15,-19,6],[-7,-19,6]]){ctx.beginPath();ctx.arc(px,py,rr,0,Math.PI*2);ctx.fill();ctx.stroke();}
   ctx.restore();
   for (const sd of [-1, 1]) { // 다리: 짧고 통통한 털 다리 + 둥근 검은 신발 (뒷다리 먼저)
     const thigh = sd > 0 ? P.thighF : P.thighB, knee = sd > 0 ? P.kneeF : P.kneeB;
@@ -1040,25 +1039,23 @@ function drawPlayer() {
   ctx.save(); ctx.translate(2 + P.look * 1.5, SH - 21 + P.headY); ctx.rotate(P.head);
   const lk = P.look * 2;
   ctx.lineJoin = 'round';
-  // Back collar, soft triangular ears with fur-coloured rim.
+  // Back collar, long drooping poodle ears with cocoa highlights.
   ctx.fillStyle = jacketD; ctx.strokeStyle = dark; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.ellipse(-4 - P.hood * 5, 14, 24, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  for (const ex2 of [-16, 13]) {
-    ctx.save(); ctx.translate(ex2, -14);
+  for (const ex2 of [-20, 19]) {
+    ctx.save(); ctx.translate(ex2, -4);
     ctx.rotate(P.ears * (ex2 < 0 ? .9 : .7) + (ex2 < 0 && P.ear > 0 ? -Math.sin(P.ear / .2 * Math.PI) * .35 : 0));
-    const eg=ctx.createLinearGradient(-8,-18,8,2); eg.addColorStop(0,'#ffd297'); eg.addColorStop(.58,fur); eg.addColorStop(1,'#af613e');
+    const eg=ctx.createLinearGradient(-8,-18,8,20); eg.addColorStop(0,'#8b796b'); eg.addColorStop(.58,fur); eg.addColorStop(1,'#302522');
     ctx.fillStyle=eg; ctx.strokeStyle=dark; ctx.lineWidth=1.8;
-    ctx.beginPath(); ctx.moveTo(-9,3); ctx.quadraticCurveTo(-9,-12,-2,-24); ctx.quadraticCurveTo(0,-27,4,-22); ctx.quadraticCurveTo(12,-10,12,3); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle='#dc8a78'; ctx.beginPath(); ctx.moveTo(-4,-1); ctx.quadraticCurveTo(-4,-10,0,-20); ctx.quadraticCurveTo(6,-13,7,-1); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle='rgba(255,244,211,.7)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(-6,-9); ctx.lineTo(-2,-20); ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-8,-11);ctx.bezierCurveTo(-18,-5,-16,17,-8,23);ctx.bezierCurveTo(1,29,11,18,10,3);ctx.bezierCurveTo(10,-10,2,-17,-8,-11);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(208,161,112,.48)';ctx.lineWidth=1.5;for(let e=0;e<3;e++){ctx.beginPath();ctx.arc(-5+e*2,1+e*6,3,.2,Math.PI*1.7);ctx.stroke();}
     ctx.restore();
   }
-  const fg=ctx.createRadialGradient(-7+lk,-13,2,1,2,30); fg.addColorStop(0,'#ffe1a9'); fg.addColorStop(.55,fur); fg.addColorStop(1,'#b66740');
+  const fg=ctx.createRadialGradient(-7+lk,-13,2,1,2,30); fg.addColorStop(0,'#9c8978'); fg.addColorStop(.55,fur); fg.addColorStop(1,'#342b27');
   ctx.fillStyle=fg; ctx.strokeStyle=dark; ctx.lineWidth=1.9;
   ctx.beginPath(); ctx.moveTo(-21,-10); ctx.bezierCurveTo(-17,-25,9,-27,22,-14); ctx.bezierCurveTo(28,-9,28,-1,25,5);
   ctx.lineTo(28,9); ctx.lineTo(23,10); ctx.lineTo(26,14); ctx.quadraticCurveTo(17,26,0,25); ctx.quadraticCurveTo(-19,25,-24,13); ctx.lineTo(-28,10); ctx.lineTo(-24,7); ctx.quadraticCurveTo(-29,-1,-21,-10); ctx.closePath(); ctx.fill(); ctx.stroke();
-  // Urajiro cream markings: two cheek tufts flow into the rounded muzzle.
-  const cream=ctx.createLinearGradient(0,-2,0,25); cream.addColorStop(0,'#fff6dd'); cream.addColorStop(1,'#f3d7ac');
+  // Rounded cocoa muzzle.
+  const cream=ctx.createLinearGradient(0,-2,0,25); cream.addColorStop(0,'#8c7768'); cream.addColorStop(1,'#635049');
   ctx.fillStyle=cream; ctx.beginPath();
   ctx.moveTo(-20,3); ctx.quadraticCurveTo(-13,-1,-6,5); ctx.quadraticCurveTo(3,8,9,2); ctx.quadraticCurveTo(19,-2,24,5);
   ctx.quadraticCurveTo(27,16,15,21); ctx.quadraticCurveTo(4,26,-10,21); ctx.quadraticCurveTo(-24,17,-20,3); ctx.fill();
