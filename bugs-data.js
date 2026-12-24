@@ -4,11 +4,11 @@ const OL = '#241C2A';
 // 동작 프레임: 0 중립, 1 앞, 3 뒤. 다리·몸 꿈틀거림에 쓰인다
 let FRAME = 0; const setFrame = f => { FRAME = f; }; const PH = () => FRAME * Math.PI / 2; const WAVE = () => Math.sin(PH());
 const dark = (hex, k) => { if (hex[0] !== '#') return hex; const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
-const G = (id, a, b, cx, cy, r) => `<radialGradient id="${id}" cx="${cx == null ? .38 : cx}" cy="${cy == null ? .32 : cy}" r="${r || .8}"><stop offset="0" stop-color="${dark(a, 1.12)}"/><stop offset=".55" stop-color="${a}"/><stop offset="1" stop-color="${b || dark(a, .5)}"/></radialGradient>`;
+const G = (id, a, b, cx, cy, r) => `<radialGradient id="${id}" cx="${cx == null ? .38 : cx}" cy="${cy == null ? .32 : cy}" r="${r || .8}"><stop offset="0" stop-color="${dark(a, 1.24)}"/><stop offset=".55" stop-color="${a}"/><stop offset="1" stop-color="${b || dark(a, .5)}"/></radialGradient>`;
 const LG = (id, a, b, v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const FACET = `<pattern id="fc" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".75" fill="#000" opacity=".35"/></pattern>`;
 const HAIR = `<pattern id="hr" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 3 L2 0" stroke="#000" stroke-width=".7" opacity=".28"/></pattern>`;
-const SW = extra => /stroke-width/.test(extra || '') ? '' : 'stroke-width="2"';
+const SW = extra => /stroke-width/.test(extra || '') ? '' : 'stroke-width="1.7"';
 const SK = extra => /\sstroke=|^stroke=/.test(' ' + (extra || '')) ? '' : `stroke="${OL}"`;
 const E = (cx, cy, rx, ry, fill, extra) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${SK(extra)} ${SW(extra)} ${extra || ''}/>`;
 const C = (cx, cy, r, fill, extra) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${extra || ''}/>`;
@@ -20,11 +20,11 @@ const both = (d, fn) => fn(d) + fn(mirror(d));
 // 입체 조명: 알파를 부풀려 법선을 만든 뒤 확산광(왼쪽 위)과 반사광을 곱·더하고, 마지막에 바닥 그림자
 const LIT = `<filter id="sh" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
 <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="bump"/>
-<feDiffuseLighting in="bump" surfaceScale="7" diffuseConstant="1.25" lighting-color="#fff" result="diff"><feDistantLight azimuth="230" elevation="52"/></feDiffuseLighting>
+<feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1.18" lighting-color="#fff" result="diff"><feDistantLight azimuth="230" elevation="52"/></feDiffuseLighting>
 <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="lit"/>
-<feSpecularLighting in="bump" surfaceScale="7" specularConstant=".75" specularExponent="22" lighting-color="#fff" result="spec"><fePointLight x="55" y="30" z="170"/></feSpecularLighting>
+<feSpecularLighting in="bump" surfaceScale="5" specularConstant=".55" specularExponent="27" lighting-color="#fff" result="spec"><fePointLight x="55" y="30" z="170"/></feSpecularLighting>
 <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
-<feComposite in="specIn" in2="lit" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0" result="out"/>
+<feComposite in="specIn" in2="lit" operator="arithmetic" k1="0" k2=".37" k3="1" k4="0" result="out"/>
 <feDropShadow in="out" dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".3"/>
 </filter>`;
 const wrap = (defs, body, shift) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs>${FACET}${HAIR}${defs}${LIT}</defs><g filter="url(#sh)"${shift ? ` transform="translate(0 ${shift})"` : ''}>${body}</g></svg>`;
@@ -861,6 +861,97 @@ Object.assign(T, {
     return wrap(G('fr', a, b, .4, .3), s);
   },
 });
+
+/* Field guide art pilot: five hand-shaped silhouettes; keep existing motion frames. */
+const guidePair = s => s + '<g transform="translate(200 0) scale(-1 1)">' + s + '</g>';
+const guideWrap = (defs, body) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs>' + FACET + defs +
+  '<filter id="gs" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.8" flood-color="#352b20" flood-opacity=".24"/></filter></defs><g filter="url(#gs)">' + body + '</g></svg>';
+const guideLegs = (rows, color, width=4.5) => rows.map(pts => leg(pts,color,width)+leg(pts.map(([x,y])=>[200-x,y]),color,width)).join('');
+const guideGloss = (d, w=2.4, op=.55) => L(d,w,'#fff4ce','opacity="'+op+'"');
+const FIELD_GUIDE_ART = {
+  ladybug: () => {
+    let s=guideLegs([[[68,77],[45,67],[37,51]],[[56,107],[34,111],[26,126]],[[67,141],[46,156],[42,171]]],'#3b2926',5);
+    s+=guidePair(antenna('M87 53 Q77 34 68 32','#3b2926',2.4)+C(68,32,3.3,'#49352b'));
+    s+=E(100,57,27,20,'url(#head)')+ceye(80,54,6,7,'#2b211f')+ceye(120,54,6,7,'#2b211f');
+    s+=P('M50 78 Q52 55 74 57 Q100 50 126 57 Q148 55 150 78 L136 100 L64 100 Z','url(#head)','stroke-width="1.8"');
+    s+=guidePair(P('M58 73 Q62 62 77 64 Q86 68 80 77 Q70 83 59 80 Z','#fff4d7','stroke="none"'));
+    const shell='M100 75 C65 70 37 91 38 126 C39 163 65 181 100 180 Z';
+    s+=guidePair(P(shell,'url(#shell)','stroke-width="1.8"'));
+    s+=L('M100 77 Q96 125 100 179',2.5,'#652523');
+    s+=E(100,82,9,7,'#2a2020','stroke="none"')+guidePair(E(70,100,10,11,'#282123','stroke="none"')+E(58,132,11,12,'#282123','stroke="none"')+E(79,156,8.5,9,'#282123','stroke="none"'));
+    s+=P('M49 102 C55 86 69 79 82 83 C65 92 58 104 57 122 Z','#fff5d4','stroke="none" opacity=".32"');
+    s+=guideGloss('M49 112 Q46 135 56 150',2.6,.46)+guideGloss('M112 170 Q138 165 150 147',1.6,.35);
+    return guideWrap(G('shell','#ff6754','#a71926',.32,.23,.88)+G('head','#52423b','#211c22',.33,.15,.85),s);
+  },
+  rhino: () => {
+    let s=guideLegs([[[66,101],[38,80],[25,100],[15,125]],[[56,132],[30,141],[18,161]],[[66,160],[44,176],[35,193]]],'#65402b',6);
+    s+=guidePair(spines(38,80,25,100,4,-4.5)+spines(30,141,18,161,3,-3.5));
+    const el='M100 121 C65 116 48 134 51 159 C54 184 74 191 100 193 Z';
+    s+=guidePair(P(el,'url(#ely)','stroke-width="1.9"'));
+    s+=guidePair(P('M61 143 C65 128 81 125 92 129 C79 135 66 148 64 167 L57 162 Z','#fff0ce','stroke="none" opacity=".18"')+L('M69 141 Q63 168 83 185',1.2,'#3c2119','opacity=".55"'));
+    s+=L('M100 121 L100 192',2.2,'#331e17');
+    s+=P('M49 98 C54 74 77 66 100 66 C123 66 146 74 151 98 L144 121 Q100 130 56 121 Z','url(#thor)','stroke-width="2.2"');
+    s+=guideGloss('M58 101 Q67 82 89 79',3.2,.48);
+    s+=P('M82 71 Q81 53 100 49 Q119 53 118 71 Z','url(#thor)','stroke-width="1.8"');
+    s+=guidePair(ceye(84,62,4.5,6,'#211b1a')+antenna('M85 64 Q75 61 69 51','#5d3c28',2.4));
+    // Thick raised head horn with forked four-tip crown and distinct thoracic horn.
+    s+=P('M92 57 C90 42 91 26 95 18 L78 10 L83 2 L94 10 L100 3 L106 10 L117 2 L122 10 L105 18 C109 26 110 42 108 57 Q100 63 92 57 Z','url(#horn)','stroke-width="2"');
+    s+=guideGloss('M95 49 Q94 29 98 14',2.4,.6)+P('M90 81 Q94 62 100 56 Q106 62 110 81 Q100 88 90 81 Z','url(#horn)','stroke-width="1.7"');
+    s+=guideGloss('M95 79 L99 63',1.5,.42);
+    return guideWrap(G('ely','#9a6038','#3b1d17',.35,.18,.88)+G('thor','#754b32','#2d1d19',.33,.25,.88)+G('horn','#a96d3b','#3b2016',.36,.22,.85),s);
+  },
+  stag_king: () => {
+    let s=guideLegs([[[61,83],[36,69],[20,83],[14,101]],[[56,121],[28,132],[17,157]],[[63,151],[35,173],[26,192]]],'#504438',5.8);
+    s+=guidePair(spines(36,69,20,83,4,-4)+spines(28,132,17,157,3,-3));
+    const el='M100 112 C69 111 53 128 56 156 Q60 184 100 195 Z';
+    s+=guidePair(P(el,'url(#ely)','stroke-width="2"'));
+    s+=guidePair(P('M63 133 Q73 117 89 118 Q77 130 73 158 Q68 161 64 156 Z','#d9b389','stroke="none" opacity=".26"')+L('M71 135 Q68 169 86 188',.9,'#1a1719','opacity=".55"'));
+    s+=P('M49 83 Q62 66 100 66 Q138 66 151 83 L145 109 Q100 117 55 109 Z','url(#thor)','stroke-width="2"');
+    s+=guideGloss('M61 85 Q78 75 96 75',2.8,.39)+guideGloss('M111 106 Q130 104 140 96',1.5,.23);
+    s+=P('M59 65 Q58 48 77 43 Q100 39 123 43 Q142 48 141 65 L137 79 Q100 84 63 79 Z','url(#head)','stroke-width="2.1"');
+    s+=guidePair(ceye(67,65,5,6,'#19171a')+antenna('M69 53 L44 39 L39 28','#514237',2.4)+P('M36 33 L31 24 L35 22 L43 30 Z','#3b302a','stroke-width="1"'));
+    const jaw='M89 49 C68 45 49 29 48 11 Q51 3 59 7 L66 22 L70 15 L74 28 L80 23 L84 36 L91 30 L99 46 Z';
+    s+=guidePair(P(jaw,'url(#jaw)','stroke-width="2"')+guideGloss('M56 10 Q56 27 82 43',2.1,.43));
+    s+=L('M100 113 L100 194',2,'#231d1b');
+    return guideWrap(G('ely','#5e4b3b','#161519',.3,.2,.9)+G('thor','#51483e','#1e1b1c',.3,.18,.9)+G('head','#665143','#211a19',.33,.22,.85)+G('jaw','#6a5140','#251c1a',.28,.25,.85),s);
+  },
+  swallowtail: () => {
+    const fore='M98 104 C75 57 39 22 18 32 Q3 38 14 68 C22 90 47 110 96 116 Z';
+    const hind='M97 110 C54 103 27 128 41 153 Q50 169 62 161 L57 185 Q68 183 76 161 Q93 145 100 125 Z';
+    let s='';
+    let one=P(hind,'url(#h)','stroke-width="2"')+P(fore,'url(#f)','stroke-width="2"');
+    one+=P('M18 32 Q3 38 14 68 C23 90 47 110 96 116 L82 103 Q43 87 26 62 Q19 47 26 35 Z','#252429','stroke="none"');
+    one+=P('M40 140 Q45 167 62 161 L57 185 Q68 183 76 161 L92 139 Q78 154 66 150 Q54 148 48 132 Z','#29242c','stroke="none"');
+    one+=['M32 42 Q48 62 70 91','M50 47 Q57 70 81 98','M67 65 Q72 85 90 106','M29 75 Q51 83 75 107','M48 126 Q64 118 90 119','M59 146 Q73 132 94 125'].map(d=>L(d,3.2,'#29242c')).join('');
+    one+=E(53,148,5,3,'#8acbdc','stroke="none"')+E(65,155,5,3,'#91bfe2','stroke="none"')+E(72,145,4,6,'#e36b4b','stroke="none"');
+    one+=['M24 44 Q33 55 37 64','M22 72 Q29 80 33 82','M41 90 L48 95','M46 142 L51 148'].map(d=>guideGloss(d,2.4,.72)).join('');
+    s+=guidePair(one);
+    s+=E(100,113,6,29,'url(#body)')+E(100,87,9,16,'url(#body)')+E(100,69,7,8,'url(#body)');
+    s+=guidePair(antenna('M96 66 Q86 43 73 37','#41403c',1.8)+C(73,37,2.8,'#372e2e')+ceye(95,68,3.3,4,'#231e22'));
+    s+=guideGloss('M99 82 L99 128',1.1,.38);
+    return guideWrap(G('f','#fff3a2','#e6b533',.3,.2,.9)+G('h','#fff0a0','#e5b33e',.42,.3,.9)+G('body','#5b4935','#2a2729',.35,.2,.9),s);
+  },
+  emperor: () => {
+    let s='';
+    // Distinct long forewing and broader hindwing, with membrane veins and leading-edge marks.
+    const fore='M94 74 C70 52 23 42 9 61 Q4 74 28 81 L94 84 Z';
+    const hind='M93 85 C67 87 16 92 15 112 Q20 133 66 112 L96 96 Z';
+    const membrane=(d, veins)=>P(d,'url(#glass)','stroke="#557b86" stroke-width="1.2"')+veins.map(v=>L(v,.8,'#567d85','opacity=".8"')).join('');
+    let one=membrane(fore,['M10 62 Q42 59 93 77','M14 71 Q47 70 94 81','M32 55 L38 77 M48 59 L56 80 M65 65 L72 83 M79 70 L87 84'])+
+      membrane(hind,['M18 112 Q50 98 94 90','M27 120 Q60 107 94 95','M36 100 L42 117 M54 95 L60 111 M72 91 L78 102']);
+    one+=P('M22 53 L32 52 L36 57 L25 58 Z','#786247','stroke="none"')+guideGloss('M13 64 Q33 49 61 61',1.5,.76);
+    s+=guidePair(one);
+    s+=guideLegs([[[92,72],[73,59],[64,65]],[[92,82],[72,83],[63,95]],[[92,91],[77,104],[70,119]]],'#463b38',2.8);
+    s+=P('M93 92 Q100 87 107 92 L104 184 Q100 194 96 184 Z','url(#abd)','stroke-width="1.4"');
+    for(let i=0;i<9;i++){const y=99+i*9.5, w=6-i*.26;s+=P('M'+(100-w)+' '+y+' Q100 '+(y+3)+' '+(100+w)+' '+y+' L'+(100+w-.25)+' '+(y+3)+' Q100 '+(y+6)+' '+(100-w+.25)+' '+(y+3)+' Z','#273d40','stroke="none"')+guideGloss('M98 '+(y+5)+' L98 '+(y+7),.8,.45);}
+    s+=E(100,79,14,20,'url(#thor)','stroke-width="1.6"');
+    s+=guidePair(P('M88 70 Q90 82 97 89 L94 69 Z','#d9db62','stroke="none" opacity=".68"'));
+    s+=E(100,52,19,13,'url(#eye)','stroke-width="1.7"')+ceye(90,49,12,12,'url(#eye)',-12)+ceye(110,49,12,12,'url(#eye)',12);
+    s+=guidePair(antenna('M94 39 L90 32','#49443a',1.1))+C(100,43,2,'#374b40');
+    const glass='<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9f9e7" stop-opacity=".84"/><stop offset=".55" stop-color="#a7e3ed" stop-opacity=".48"/><stop offset="1" stop-color="#b7b4f3" stop-opacity=".66"/></linearGradient>';
+    return guideWrap(glass+G('abd','#55b5d3','#2d6276',.35,.18,.9)+G('thor','#b5cf68','#426f49',.32,.17,.9)+G('eye','#b8e188','#2c734a',.3,.18,.9),s);
+  }
+};
 
 // ======================= 곤충 100종 =======================
 // [id, 이름, 종류, 장소[], 시간(day|night|both), 움직임(fly|crawl|hop|swim|glide), 희귀도(0~2), 템플릿, 옵션, 크기, 먹이, 사는 곳, 재미있는 사실, 추가플래그]

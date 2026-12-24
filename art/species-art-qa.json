@@ -1,0 +1,2425 @@
+{
+  "new_species": 344,
+  "verified_assets": [
+    {
+      "id": "ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.173,
+      "installed": true
+    },
+    {
+      "id": "ant_big",
+      "group": 0,
+      "flags": [],
+      "strong": 0.224,
+      "installed": true
+    },
+    {
+      "id": "ant_red",
+      "group": 0,
+      "flags": [],
+      "strong": 0.152,
+      "installed": true
+    },
+    {
+      "id": "termite",
+      "group": 0,
+      "flags": [],
+      "strong": 0.179,
+      "installed": true
+    },
+    {
+      "id": "leafcutter_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.2,
+      "installed": true
+    },
+    {
+      "id": "bullet_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.206,
+      "installed": true
+    },
+    {
+      "id": "army_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.155,
+      "installed": true
+    },
+    {
+      "id": "mt_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.196,
+      "installed": true
+    },
+    {
+      "id": "queen_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.269,
+      "installed": true
+    },
+    {
+      "id": "pavement_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.169,
+      "installed": true
+    },
+    {
+      "id": "silver_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.148,
+      "installed": true
+    },
+    {
+      "id": "honeypot_ant",
+      "group": 0,
+      "flags": [],
+      "strong": 0.245,
+      "installed": true
+    },
+    {
+      "id": "antlion_larva",
+      "group": 0,
+      "flags": [],
+      "strong": 0.262,
+      "installed": true
+    },
+    {
+      "id": "bee",
+      "group": 0,
+      "flags": [],
+      "strong": 0.341,
+      "installed": true
+    },
+    {
+      "id": "bumblebee",
+      "group": 0,
+      "flags": [],
+      "strong": 0.356,
+      "installed": true
+    },
+    {
+      "id": "hornet",
+      "group": 0,
+      "flags": [],
+      "strong": 0.31,
+      "installed": true
+    },
+    {
+      "id": "paper_wasp",
+      "group": 1,
+      "flags": [],
+      "strong": 0.197,
+      "installed": true
+    },
+    {
+      "id": "yellowjacket",
+      "group": 1,
+      "flags": [],
+      "strong": 0.224,
+      "installed": true
+    },
+    {
+      "id": "mud_dauber",
+      "group": 1,
+      "flags": [],
+      "strong": 0.203,
+      "installed": true
+    },
+    {
+      "id": "carpenter_bee",
+      "group": 1,
+      "flags": [],
+      "strong": 0.351,
+      "installed": true
+    },
+    {
+      "id": "giant_hornet",
+      "group": 1,
+      "flags": [],
+      "strong": 0.316,
+      "installed": true
+    },
+    {
+      "id": "potter_wasp",
+      "group": 1,
+      "flags": [],
+      "strong": 0.217,
+      "installed": true
+    },
+    {
+      "id": "tarantula_hawk",
+      "group": 1,
+      "flags": [],
+      "strong": 0.283,
+      "installed": true
+    },
+    {
+      "id": "ladybug2",
+      "group": 1,
+      "flags": [],
+      "strong": 0.305,
+      "installed": true
+    },
+    {
+      "id": "longhorn2",
+      "group": 1,
+      "flags": [],
+      "strong": 0.213,
+      "installed": true
+    },
+    {
+      "id": "scarab",
+      "group": 1,
+      "flags": [],
+      "strong": 0.296,
+      "installed": true
+    },
+    {
+      "id": "scarab_gold",
+      "group": 1,
+      "flags": [],
+      "strong": 0.348,
+      "installed": true
+    },
+    {
+      "id": "flower_chafer",
+      "group": 1,
+      "flags": [],
+      "strong": 0.321,
+      "installed": true
+    },
+    {
+      "id": "dung",
+      "group": 1,
+      "flags": [],
+      "strong": 0.355,
+      "installed": true
+    },
+    {
+      "id": "tiger_beetle",
+      "group": 1,
+      "flags": [],
+      "strong": 0.186,
+      "installed": true
+    },
+    {
+      "id": "jewel",
+      "group": 2,
+      "flags": [],
+      "strong": 0.216,
+      "installed": true
+    },
+    {
+      "id": "weevil",
+      "group": 2,
+      "flags": [],
+      "strong": 0.238,
+      "installed": true
+    },
+    {
+      "id": "click",
+      "group": 2,
+      "flags": [],
+      "strong": 0.228,
+      "installed": true
+    },
+    {
+      "id": "darkling",
+      "group": 2,
+      "flags": [],
+      "strong": 0.24,
+      "installed": true
+    },
+    {
+      "id": "goliath",
+      "group": 2,
+      "flags": [],
+      "strong": 0.34,
+      "installed": true
+    },
+    {
+      "id": "titan_beetle",
+      "group": 2,
+      "flags": [],
+      "strong": 0.293,
+      "installed": true
+    },
+    {
+      "id": "harlequin_beetle",
+      "group": 2,
+      "flags": [],
+      "strong": 0.218,
+      "installed": true
+    },
+    {
+      "id": "sand_darkling",
+      "group": 2,
+      "flags": [],
+      "strong": 0.239,
+      "installed": true
+    },
+    {
+      "id": "coast_tiger",
+      "group": 2,
+      "flags": [],
+      "strong": 0.158,
+      "installed": true
+    },
+    {
+      "id": "carabus_red",
+      "group": 2,
+      "flags": [],
+      "strong": 0.218,
+      "installed": true
+    },
+    {
+      "id": "carabus_green",
+      "group": 2,
+      "flags": [],
+      "strong": 0.214,
+      "installed": true
+    },
+    {
+      "id": "ground_beetle",
+      "group": 2,
+      "flags": [],
+      "strong": 0.211,
+      "installed": true
+    },
+    {
+      "id": "bronze_chafer",
+      "group": 2,
+      "flags": [],
+      "strong": 0.305,
+      "installed": true
+    },
+    {
+      "id": "purple_dor",
+      "group": 2,
+      "flags": [],
+      "strong": 0.303,
+      "installed": true
+    },
+    {
+      "id": "leaf_beetle",
+      "group": 2,
+      "flags": [],
+      "strong": 0.264,
+      "installed": true
+    },
+    {
+      "id": "oak_longhorn",
+      "group": 2,
+      "flags": [],
+      "strong": 0.233,
+      "installed": true
+    },
+    {
+      "id": "antler_chafer",
+      "group": 3,
+      "flags": [],
+      "strong": 0.339,
+      "installed": true
+    },
+    {
+      "id": "leaf_roller",
+      "group": 3,
+      "flags": [],
+      "strong": 0.268,
+      "installed": true
+    },
+    {
+      "id": "cucumber_beetle",
+      "group": 3,
+      "flags": [],
+      "strong": 0.273,
+      "installed": true
+    },
+    {
+      "id": "bombardier",
+      "group": 3,
+      "flags": [],
+      "strong": 0.246,
+      "installed": true
+    },
+    {
+      "id": "blue_longhorn",
+      "group": 3,
+      "flags": [],
+      "strong": 0.204,
+      "installed": true
+    },
+    {
+      "id": "horned_dung",
+      "group": 3,
+      "flags": [],
+      "strong": 0.334,
+      "installed": true
+    },
+    {
+      "id": "rove_beetle",
+      "group": 3,
+      "flags": [],
+      "strong": 0.174,
+      "installed": true
+    },
+    {
+      "id": "rice_weevil",
+      "group": 3,
+      "flags": [],
+      "strong": 0.224,
+      "installed": true
+    },
+    {
+      "id": "cave_beetle",
+      "group": 3,
+      "flags": [],
+      "strong": 0.173,
+      "installed": true
+    },
+    {
+      "id": "fog_beetle",
+      "group": 3,
+      "flags": [],
+      "strong": 0.306,
+      "installed": true
+    },
+    {
+      "id": "sacred_scarab",
+      "group": 3,
+      "flags": [],
+      "strong": 0.362,
+      "installed": true
+    },
+    {
+      "id": "butterfly",
+      "group": 3,
+      "flags": [],
+      "strong": 0.463,
+      "installed": true
+    },
+    {
+      "id": "yellow_bf",
+      "group": 3,
+      "flags": [],
+      "strong": 0.443,
+      "installed": true
+    },
+    {
+      "id": "swallowtail2",
+      "group": 3,
+      "flags": [],
+      "strong": 0.424,
+      "installed": true
+    },
+    {
+      "id": "black_sw",
+      "group": 3,
+      "flags": [],
+      "strong": 0.423,
+      "installed": true
+    },
+    {
+      "id": "blue_bf",
+      "group": 3,
+      "flags": [],
+      "strong": 0.456,
+      "installed": true
+    },
+    {
+      "id": "comma",
+      "group": 4,
+      "flags": [],
+      "strong": 0.361,
+      "installed": true
+    },
+    {
+      "id": "peacock",
+      "group": 4,
+      "flags": [],
+      "strong": 0.397,
+      "installed": true
+    },
+    {
+      "id": "monarch",
+      "group": 4,
+      "flags": [],
+      "strong": 0.403,
+      "installed": true
+    },
+    {
+      "id": "large_white",
+      "group": 4,
+      "flags": [],
+      "strong": 0.415,
+      "installed": true
+    },
+    {
+      "id": "parnassius",
+      "group": 4,
+      "flags": [],
+      "strong": 0.441,
+      "installed": true
+    },
+    {
+      "id": "skipper",
+      "group": 4,
+      "flags": [],
+      "strong": 0.346,
+      "installed": true
+    },
+    {
+      "id": "satyr",
+      "group": 4,
+      "flags": [],
+      "strong": 0.434,
+      "installed": true
+    },
+    {
+      "id": "fritillary",
+      "group": 4,
+      "flags": [],
+      "strong": 0.413,
+      "installed": true
+    },
+    {
+      "id": "morpho",
+      "group": 4,
+      "flags": [],
+      "strong": 0.443,
+      "installed": true
+    },
+    {
+      "id": "glasswing",
+      "group": 4,
+      "flags": [],
+      "strong": 0.38,
+      "installed": true
+    },
+    {
+      "id": "mt_swallow",
+      "group": 4,
+      "flags": [],
+      "strong": 0.386,
+      "installed": true
+    },
+    {
+      "id": "blue_band",
+      "group": 4,
+      "flags": [],
+      "strong": 0.376,
+      "installed": true
+    },
+    {
+      "id": "red_admiral",
+      "group": 4,
+      "flags": [],
+      "strong": 0.426,
+      "installed": true
+    },
+    {
+      "id": "silver_frit",
+      "group": 4,
+      "flags": [],
+      "strong": 0.414,
+      "installed": true
+    },
+    {
+      "id": "red_ring",
+      "group": 4,
+      "flags": [],
+      "strong": 0.426,
+      "installed": true
+    },
+    {
+      "id": "great_purple",
+      "group": 4,
+      "flags": [],
+      "strong": 0.446,
+      "installed": true
+    },
+    {
+      "id": "mt_satyr",
+      "group": 5,
+      "flags": [],
+      "strong": 0.39,
+      "installed": true
+    },
+    {
+      "id": "painted_lady",
+      "group": 5,
+      "flags": [],
+      "strong": 0.365,
+      "installed": true
+    },
+    {
+      "id": "ink_butterfly",
+      "group": 5,
+      "flags": [],
+      "strong": 0.382,
+      "installed": true
+    },
+    {
+      "id": "longtail_sw",
+      "group": 5,
+      "flags": [],
+      "strong": 0.326,
+      "installed": true
+    },
+    {
+      "id": "large_copper",
+      "group": 5,
+      "flags": [],
+      "strong": 0.417,
+      "installed": true
+    },
+    {
+      "id": "cabbage_cat",
+      "group": 5,
+      "flags": [],
+      "strong": 0.193,
+      "installed": true
+    },
+    {
+      "id": "swallow_cat",
+      "group": 5,
+      "flags": [],
+      "strong": 0.223,
+      "installed": true
+    },
+    {
+      "id": "silkworm",
+      "group": 5,
+      "flags": [],
+      "strong": 0.189,
+      "installed": true
+    },
+    {
+      "id": "wireworm",
+      "group": 5,
+      "flags": [],
+      "strong": 0.14,
+      "installed": true
+    },
+    {
+      "id": "inchworm",
+      "group": 5,
+      "flags": [],
+      "strong": 0.158,
+      "installed": true
+    },
+    {
+      "id": "bagworm",
+      "group": 5,
+      "flags": [],
+      "strong": 0.224,
+      "installed": true
+    },
+    {
+      "id": "cutworm",
+      "group": 5,
+      "flags": [],
+      "strong": 0.185,
+      "installed": true
+    },
+    {
+      "id": "cicada_black",
+      "group": 5,
+      "flags": [],
+      "strong": 0.345,
+      "installed": true
+    },
+    {
+      "id": "cicada_brown",
+      "group": 5,
+      "flags": [],
+      "strong": 0.352,
+      "installed": true
+    },
+    {
+      "id": "mt_cicada",
+      "group": 5,
+      "flags": [],
+      "strong": 0.354,
+      "installed": true
+    },
+    {
+      "id": "hairy_cicada",
+      "group": 6,
+      "flags": [],
+      "strong": 0.354,
+      "installed": true
+    },
+    {
+      "id": "small_cicada",
+      "group": 6,
+      "flags": [],
+      "strong": 0.279,
+      "installed": true
+    },
+    {
+      "id": "dragonfly",
+      "group": 6,
+      "flags": [],
+      "strong": 0.3,
+      "installed": true
+    },
+    {
+      "id": "red_dragonfly",
+      "group": 6,
+      "flags": [],
+      "strong": 0.294,
+      "installed": true
+    },
+    {
+      "id": "skimmer",
+      "group": 6,
+      "flags": [],
+      "strong": 0.304,
+      "installed": true
+    },
+    {
+      "id": "damselfly",
+      "group": 6,
+      "flags": [],
+      "strong": 0.174,
+      "installed": true
+    },
+    {
+      "id": "jewelwing",
+      "group": 6,
+      "flags": [],
+      "strong": 0.298,
+      "installed": true
+    },
+    {
+      "id": "golden_ring",
+      "group": 6,
+      "flags": [],
+      "strong": 0.292,
+      "installed": true
+    },
+    {
+      "id": "asian_damsel",
+      "group": 6,
+      "flags": [],
+      "strong": 0.165,
+      "installed": true
+    },
+    {
+      "id": "butterfly_dragon",
+      "group": 6,
+      "flags": [],
+      "strong": 0.314,
+      "installed": true
+    },
+    {
+      "id": "black_jewelwing",
+      "group": 6,
+      "flags": [],
+      "strong": 0.294,
+      "installed": true
+    },
+    {
+      "id": "river_clubtail",
+      "group": 6,
+      "flags": [],
+      "strong": 0.282,
+      "installed": true
+    },
+    {
+      "id": "tiny_dragonfly",
+      "group": 6,
+      "flags": [],
+      "strong": 0.195,
+      "installed": true
+    },
+    {
+      "id": "black_damsel",
+      "group": 6,
+      "flags": [],
+      "strong": 0.155,
+      "installed": true
+    },
+    {
+      "id": "clubtail",
+      "group": 6,
+      "flags": [],
+      "strong": 0.284,
+      "installed": true
+    },
+    {
+      "id": "earwig",
+      "group": 6,
+      "flags": [],
+      "strong": 0.118,
+      "installed": true
+    },
+    {
+      "id": "firefly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.246,
+      "installed": true
+    },
+    {
+      "id": "firefly2",
+      "group": 7,
+      "flags": [],
+      "strong": 0.218,
+      "installed": true
+    },
+    {
+      "id": "small_firefly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.15,
+      "installed": true
+    },
+    {
+      "id": "housefly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.326,
+      "installed": true
+    },
+    {
+      "id": "hoverfly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.312,
+      "installed": true
+    },
+    {
+      "id": "mosquito",
+      "group": 7,
+      "flags": [],
+      "strong": 0.172,
+      "installed": true
+    },
+    {
+      "id": "horsefly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.353,
+      "installed": true
+    },
+    {
+      "id": "fruitfly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.219,
+      "installed": true
+    },
+    {
+      "id": "kelp_fly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.272,
+      "installed": true
+    },
+    {
+      "id": "cranefly",
+      "group": 7,
+      "flags": [
+        "edge"
+      ],
+      "strong": 0.212,
+      "installed": true
+    },
+    {
+      "id": "midge",
+      "group": 7,
+      "flags": [],
+      "strong": 0.179,
+      "installed": true
+    },
+    {
+      "id": "marmalade_fly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.297,
+      "installed": true
+    },
+    {
+      "id": "giant_horsefly",
+      "group": 7,
+      "flags": [],
+      "strong": 0.381,
+      "installed": true
+    },
+    {
+      "id": "grub",
+      "group": 7,
+      "flags": [],
+      "strong": 0.376,
+      "installed": true
+    },
+    {
+      "id": "firefly_cave",
+      "group": 7,
+      "flags": [],
+      "strong": 0.192,
+      "installed": true
+    },
+    {
+      "id": "caddis_larva",
+      "group": 7,
+      "flags": [],
+      "strong": 0.222,
+      "installed": true
+    },
+    {
+      "id": "grasshopper",
+      "group": 8,
+      "flags": [],
+      "strong": 0.216,
+      "installed": true
+    },
+    {
+      "id": "rice_hopper",
+      "group": 8,
+      "flags": [],
+      "strong": 0.168,
+      "installed": true
+    },
+    {
+      "id": "locust",
+      "group": 8,
+      "flags": [],
+      "strong": 0.208,
+      "installed": true
+    },
+    {
+      "id": "katydid",
+      "group": 8,
+      "flags": [],
+      "strong": 0.125,
+      "installed": true
+    },
+    {
+      "id": "bushcricket",
+      "group": 8,
+      "flags": [],
+      "strong": 0.209,
+      "installed": true
+    },
+    {
+      "id": "katydid2",
+      "group": 8,
+      "flags": [],
+      "strong": 0.216,
+      "installed": true
+    },
+    {
+      "id": "cricket",
+      "group": 8,
+      "flags": [],
+      "strong": 0.18,
+      "installed": true
+    },
+    {
+      "id": "molecricket",
+      "group": 8,
+      "flags": [],
+      "strong": 0.185,
+      "installed": true
+    },
+    {
+      "id": "camel_cricket",
+      "group": 8,
+      "flags": [],
+      "strong": 0.157,
+      "installed": true
+    },
+    {
+      "id": "mt_grasshopper",
+      "group": 8,
+      "flags": [],
+      "strong": 0.216,
+      "installed": true
+    },
+    {
+      "id": "striped_hopper",
+      "group": 8,
+      "flags": [],
+      "strong": 0.195,
+      "installed": true
+    },
+    {
+      "id": "rock_cricket",
+      "group": 8,
+      "flags": [],
+      "strong": 0.162,
+      "installed": true
+    },
+    {
+      "id": "pointy_hopper",
+      "group": 8,
+      "flags": [],
+      "strong": 0.178,
+      "installed": true
+    },
+    {
+      "id": "meadow_katydid",
+      "group": 8,
+      "flags": [],
+      "strong": 0.184,
+      "installed": true
+    },
+    {
+      "id": "pygmy_hopper",
+      "group": 8,
+      "flags": [],
+      "strong": 0.159,
+      "installed": true
+    },
+    {
+      "id": "desert_locust",
+      "group": 8,
+      "flags": [],
+      "strong": 0.215,
+      "installed": true
+    },
+    {
+      "id": "lacewing",
+      "group": 9,
+      "flags": [],
+      "strong": 0.253,
+      "installed": true
+    },
+    {
+      "id": "antlion",
+      "group": 9,
+      "flags": [],
+      "strong": 0.258,
+      "installed": true
+    },
+    {
+      "id": "stonefly",
+      "group": 9,
+      "flags": [],
+      "strong": 0.196,
+      "installed": true
+    },
+    {
+      "id": "dobsonfly",
+      "group": 9,
+      "flags": [],
+      "strong": 0.29,
+      "installed": true
+    },
+    {
+      "id": "mantis_big",
+      "group": 9,
+      "flags": [],
+      "strong": 0.199,
+      "installed": true
+    },
+    {
+      "id": "mantis_brown",
+      "group": 9,
+      "flags": [],
+      "strong": 0.184,
+      "installed": true
+    },
+    {
+      "id": "orchid_mantis",
+      "group": 9,
+      "flags": [],
+      "strong": 0.243,
+      "installed": true
+    },
+    {
+      "id": "small_mantis",
+      "group": 9,
+      "flags": [],
+      "strong": 0.122,
+      "installed": true
+    },
+    {
+      "id": "mayfly",
+      "group": 9,
+      "flags": [],
+      "strong": 0.193,
+      "installed": true
+    },
+    {
+      "id": "moth",
+      "group": 9,
+      "flags": [],
+      "strong": 0.418,
+      "installed": true
+    },
+    {
+      "id": "hawkmoth",
+      "group": 9,
+      "flags": [],
+      "strong": 0.308,
+      "installed": true
+    },
+    {
+      "id": "luna",
+      "group": 9,
+      "flags": [],
+      "strong": 0.336,
+      "installed": true
+    },
+    {
+      "id": "gypsy",
+      "group": 9,
+      "flags": [],
+      "strong": 0.4,
+      "installed": true
+    },
+    {
+      "id": "tiger_moth",
+      "group": 9,
+      "flags": [],
+      "strong": 0.407,
+      "installed": true
+    },
+    {
+      "id": "caddisfly",
+      "group": 9,
+      "flags": [],
+      "strong": 0.289,
+      "installed": true
+    },
+    {
+      "id": "atlas_moth",
+      "group": 9,
+      "flags": [
+        "edge"
+      ],
+      "strong": 0.447,
+      "installed": true
+    },
+    {
+      "id": "luna_long",
+      "group": 10,
+      "flags": [],
+      "strong": 0.333,
+      "installed": true
+    },
+    {
+      "id": "ailanthus_moth",
+      "group": 10,
+      "flags": [],
+      "strong": 0.394,
+      "installed": true
+    },
+    {
+      "id": "webworm_moth",
+      "group": 10,
+      "flags": [],
+      "strong": 0.35,
+      "installed": true
+    },
+    {
+      "id": "owl_moth",
+      "group": 10,
+      "flags": [],
+      "strong": 0.423,
+      "installed": true
+    },
+    {
+      "id": "clothes_moth",
+      "group": 10,
+      "flags": [],
+      "strong": 0.168,
+      "installed": true
+    },
+    {
+      "id": "meal_moth",
+      "group": 10,
+      "flags": [],
+      "strong": 0.25,
+      "installed": true
+    },
+    {
+      "id": "herald_moth",
+      "group": 10,
+      "flags": [],
+      "strong": 0.384,
+      "installed": true
+    },
+    {
+      "id": "cicada_nymph",
+      "group": 10,
+      "flags": [],
+      "strong": 0.268,
+      "installed": true
+    },
+    {
+      "id": "dragon_nymph",
+      "group": 10,
+      "flags": [],
+      "strong": 0.217,
+      "installed": true
+    },
+    {
+      "id": "mayfly_nymph",
+      "group": 10,
+      "flags": [],
+      "strong": 0.107,
+      "installed": true
+    },
+    {
+      "id": "stonefly_nymph",
+      "group": 10,
+      "flags": [],
+      "strong": 0.133,
+      "installed": true
+    },
+    {
+      "id": "hellgrammite",
+      "group": 10,
+      "flags": [],
+      "strong": 0.195,
+      "installed": true
+    },
+    {
+      "id": "rhino_f",
+      "group": 10,
+      "flags": [],
+      "strong": 0.263,
+      "installed": true
+    },
+    {
+      "id": "roach",
+      "group": 10,
+      "flags": [],
+      "strong": 0.209,
+      "installed": true
+    },
+    {
+      "id": "german_roach",
+      "group": 10,
+      "flags": [],
+      "strong": 0.158,
+      "installed": true
+    },
+    {
+      "id": "field_roach",
+      "group": 11,
+      "flags": [],
+      "strong": 0.251,
+      "installed": true
+    },
+    {
+      "id": "stinkbug",
+      "group": 11,
+      "flags": [],
+      "strong": 0.258,
+      "installed": true
+    },
+    {
+      "id": "brown_stink",
+      "group": 11,
+      "flags": [],
+      "strong": 0.26,
+      "installed": true
+    },
+    {
+      "id": "jewel_bug",
+      "group": 11,
+      "flags": [],
+      "strong": 0.251,
+      "installed": true
+    },
+    {
+      "id": "aphid",
+      "group": 11,
+      "flags": [],
+      "strong": 0.179,
+      "installed": true
+    },
+    {
+      "id": "striped_bug",
+      "group": 11,
+      "flags": [],
+      "strong": 0.24,
+      "installed": true
+    },
+    {
+      "id": "burrow_bug",
+      "group": 11,
+      "flags": [],
+      "strong": 0.248,
+      "installed": true
+    },
+    {
+      "id": "leafhopper",
+      "group": 11,
+      "flags": [],
+      "strong": 0.213,
+      "installed": true
+    },
+    {
+      "id": "treehopper",
+      "group": 11,
+      "flags": [],
+      "strong": 0.272,
+      "installed": true
+    },
+    {
+      "id": "brown_wing_bug",
+      "group": 11,
+      "flags": [],
+      "strong": 0.182,
+      "installed": true
+    },
+    {
+      "id": "bedbug",
+      "group": 11,
+      "flags": [],
+      "strong": 0.277,
+      "installed": true
+    },
+    {
+      "id": "silverfish",
+      "group": 11,
+      "flags": [],
+      "strong": 0.103,
+      "installed": true
+    },
+    {
+      "id": "bristletail",
+      "group": 11,
+      "flags": [],
+      "strong": 0.091,
+      "installed": true
+    },
+    {
+      "id": "springtail",
+      "group": 11,
+      "flags": [],
+      "strong": 0.151,
+      "installed": true
+    },
+    {
+      "id": "booklouse",
+      "group": 11,
+      "flags": [],
+      "strong": 0.135,
+      "installed": true
+    },
+    {
+      "id": "cat_flea",
+      "group": 12,
+      "flags": [],
+      "strong": 0.202,
+      "installed": true
+    },
+    {
+      "id": "stag",
+      "group": 12,
+      "flags": [],
+      "strong": 0.267,
+      "installed": true
+    },
+    {
+      "id": "stag_saw",
+      "group": 12,
+      "flags": [],
+      "strong": 0.223,
+      "installed": true
+    },
+    {
+      "id": "stag_f",
+      "group": 12,
+      "flags": [],
+      "strong": 0.218,
+      "installed": true
+    },
+    {
+      "id": "stag_true",
+      "group": 12,
+      "flags": [],
+      "strong": 0.257,
+      "installed": true
+    },
+    {
+      "id": "stag_small",
+      "group": 12,
+      "flags": [],
+      "strong": 0.187,
+      "installed": true
+    },
+    {
+      "id": "stag_redleg",
+      "group": 12,
+      "flags": [],
+      "strong": 0.216,
+      "installed": true
+    },
+    {
+      "id": "stag_twospot",
+      "group": 12,
+      "flags": [],
+      "strong": 0.229,
+      "installed": true
+    },
+    {
+      "id": "stag_mini",
+      "group": 12,
+      "flags": [],
+      "strong": 0.231,
+      "installed": true
+    },
+    {
+      "id": "stag_giraffe",
+      "group": 12,
+      "flags": [],
+      "strong": 0.191,
+      "installed": true
+    },
+    {
+      "id": "stag_palawan",
+      "group": 12,
+      "flags": [],
+      "strong": 0.293,
+      "installed": true
+    },
+    {
+      "id": "stag_mandi",
+      "group": 12,
+      "flags": [],
+      "strong": 0.24,
+      "installed": true
+    },
+    {
+      "id": "stag_metal",
+      "group": 12,
+      "flags": [],
+      "strong": 0.201,
+      "installed": true
+    },
+    {
+      "id": "stag_chile",
+      "group": 12,
+      "flags": [],
+      "strong": 0.223,
+      "installed": true
+    },
+    {
+      "id": "stag_rainbow",
+      "group": 12,
+      "flags": [],
+      "strong": 0.237,
+      "installed": true
+    },
+    {
+      "id": "stag_antaeus",
+      "group": 13,
+      "flags": [],
+      "strong": 0.287,
+      "installed": true
+    },
+    {
+      "id": "stag_gold",
+      "group": 13,
+      "flags": [],
+      "strong": 0.242,
+      "installed": true
+    },
+    {
+      "id": "stag_europe",
+      "group": 13,
+      "flags": [],
+      "strong": 0.239,
+      "installed": true
+    },
+    {
+      "id": "stick",
+      "group": 13,
+      "flags": [],
+      "strong": 0.072,
+      "installed": true
+    },
+    {
+      "id": "giant_stick",
+      "group": 13,
+      "flags": [],
+      "strong": 0.126,
+      "installed": true
+    },
+    {
+      "id": "strider",
+      "group": 13,
+      "flags": [],
+      "strong": 0.067,
+      "installed": true
+    },
+    {
+      "id": "sea_skater",
+      "group": 13,
+      "flags": [],
+      "strong": 0.062,
+      "installed": true
+    },
+    {
+      "id": "divingbeetle",
+      "group": 13,
+      "flags": [],
+      "strong": 0.248,
+      "installed": true
+    },
+    {
+      "id": "water_scav",
+      "group": 13,
+      "flags": [],
+      "strong": 0.291,
+      "installed": true
+    },
+    {
+      "id": "whirligig",
+      "group": 13,
+      "flags": [],
+      "strong": 0.245,
+      "installed": true
+    },
+    {
+      "id": "waterbug",
+      "group": 13,
+      "flags": [],
+      "strong": 0.324,
+      "installed": true
+    },
+    {
+      "id": "waterbug2",
+      "group": 13,
+      "flags": [],
+      "strong": 0.238,
+      "installed": true
+    },
+    {
+      "id": "backswimmer",
+      "group": 13,
+      "flags": [],
+      "strong": 0.242,
+      "installed": true
+    },
+    {
+      "id": "water_boatman",
+      "group": 13,
+      "flags": [],
+      "strong": 0.195,
+      "installed": true
+    },
+    {
+      "id": "waterscorpion",
+      "group": 13,
+      "flags": [],
+      "strong": 0.119,
+      "installed": true
+    },
+    {
+      "id": "waterscorpion2",
+      "group": 13,
+      "flags": [],
+      "strong": 0.196,
+      "installed": true
+    },
+    {
+      "id": "wriggler",
+      "group": 14,
+      "flags": [],
+      "strong": 0.139,
+      "installed": true
+    },
+    {
+      "id": "anglerfish",
+      "group": 14,
+      "flags": [],
+      "strong": 0.382,
+      "installed": true
+    },
+    {
+      "id": "barnacle",
+      "group": 14,
+      "flags": [],
+      "strong": 0.464,
+      "installed": true
+    },
+    {
+      "id": "horseshoe_bat",
+      "group": 14,
+      "flags": [],
+      "strong": 0.408,
+      "installed": true
+    },
+    {
+      "id": "orange_bat",
+      "group": 14,
+      "flags": [],
+      "strong": 0.405,
+      "installed": true
+    },
+    {
+      "id": "sea_pig",
+      "group": 14,
+      "flags": [],
+      "strong": 0.29,
+      "installed": true
+    },
+    {
+      "id": "centipede",
+      "group": 14,
+      "flags": [],
+      "strong": 0.161,
+      "installed": true
+    },
+    {
+      "id": "millipede",
+      "group": 14,
+      "flags": [],
+      "strong": 0.197,
+      "installed": true
+    },
+    {
+      "id": "house_centipede",
+      "group": 14,
+      "flags": [],
+      "strong": 0.102,
+      "installed": true
+    },
+    {
+      "id": "stone_centipede",
+      "group": 14,
+      "flags": [],
+      "strong": 0.148,
+      "installed": true
+    },
+    {
+      "id": "soil_centipede",
+      "group": 14,
+      "flags": [],
+      "strong": 0.131,
+      "installed": true
+    },
+    {
+      "id": "cave_millipede",
+      "group": 14,
+      "flags": [],
+      "strong": 0.169,
+      "installed": true
+    },
+    {
+      "id": "desert_centipede",
+      "group": 14,
+      "flags": [],
+      "strong": 0.179,
+      "installed": true
+    },
+    {
+      "id": "mud_crab",
+      "group": 15,
+      "flags": [],
+      "strong": 0.306,
+      "installed": true
+    },
+    {
+      "id": "fiddler_crab",
+      "group": 15,
+      "flags": [],
+      "strong": 0.319,
+      "installed": true
+    },
+    {
+      "id": "hermit_crab",
+      "group": 15,
+      "flags": [],
+      "strong": 0.428,
+      "installed": true
+    },
+    {
+      "id": "ghost_crab",
+      "group": 15,
+      "flags": [],
+      "strong": 0.273,
+      "installed": true
+    },
+    {
+      "id": "shore_crab",
+      "group": 15,
+      "flags": [],
+      "strong": 0.309,
+      "installed": true
+    },
+    {
+      "id": "mitten_crab",
+      "group": 15,
+      "flags": [],
+      "strong": 0.351,
+      "installed": true
+    },
+    {
+      "id": "crayfish",
+      "group": 16,
+      "flags": [],
+      "strong": 0.318,
+      "installed": true
+    },
+    {
+      "id": "pelican_eel",
+      "group": 16,
+      "flags": [],
+      "strong": 0.316,
+      "installed": true
+    },
+    {
+      "id": "cave_fish",
+      "group": 16,
+      "flags": [],
+      "strong": 0.231,
+      "installed": true
+    },
+    {
+      "id": "redeye_frog",
+      "group": 16,
+      "flags": [],
+      "strong": 0.38,
+      "installed": true
+    },
+    {
+      "id": "poison_frog",
+      "group": 16,
+      "flags": [],
+      "strong": 0.362,
+      "installed": true
+    },
+    {
+      "id": "korean_frog",
+      "group": 16,
+      "flags": [],
+      "strong": 0.392,
+      "installed": true
+    },
+    {
+      "id": "firebelly_toad",
+      "group": 16,
+      "flags": [],
+      "strong": 0.372,
+      "installed": true
+    },
+    {
+      "id": "valley_frog",
+      "group": 16,
+      "flags": [],
+      "strong": 0.387,
+      "installed": true
+    },
+    {
+      "id": "gold_frog",
+      "group": 16,
+      "flags": [],
+      "strong": 0.376,
+      "installed": true
+    },
+    {
+      "id": "tree_frog",
+      "group": 16,
+      "flags": [],
+      "strong": 0.377,
+      "installed": true
+    },
+    {
+      "id": "narrow_frog",
+      "group": 16,
+      "flags": [],
+      "strong": 0.4,
+      "installed": true
+    },
+    {
+      "id": "toad",
+      "group": 16,
+      "flags": [],
+      "strong": 0.481,
+      "installed": true
+    },
+    {
+      "id": "jellyfish",
+      "group": 16,
+      "flags": [],
+      "strong": 0.377,
+      "installed": true
+    },
+    {
+      "id": "moon_jelly",
+      "group": 16,
+      "flags": [],
+      "strong": 0.468,
+      "installed": true
+    },
+    {
+      "id": "atolla",
+      "group": 16,
+      "flags": [],
+      "strong": 0.359,
+      "installed": true
+    },
+    {
+      "id": "thorny_devil",
+      "group": 16,
+      "flags": [],
+      "strong": 0.235,
+      "installed": true
+    },
+    {
+      "id": "minnow",
+      "group": 17,
+      "flags": [],
+      "strong": 0.198,
+      "installed": true
+    },
+    {
+      "id": "loach",
+      "group": 17,
+      "flags": [],
+      "strong": 0.14,
+      "installed": true
+    },
+    {
+      "id": "medaka",
+      "group": 17,
+      "flags": [],
+      "strong": 0.17,
+      "installed": true
+    },
+    {
+      "id": "dace",
+      "group": 17,
+      "flags": [],
+      "strong": 0.194,
+      "installed": true
+    },
+    {
+      "id": "kkeokji",
+      "group": 17,
+      "flags": [],
+      "strong": 0.257,
+      "installed": true
+    },
+    {
+      "id": "dolgogi",
+      "group": 17,
+      "flags": [],
+      "strong": 0.184,
+      "installed": true
+    },
+    {
+      "id": "galgyeoni",
+      "group": 17,
+      "flags": [],
+      "strong": 0.201,
+      "installed": true
+    },
+    {
+      "id": "dongsari",
+      "group": 17,
+      "flags": [],
+      "strong": 0.187,
+      "installed": true
+    },
+    {
+      "id": "mole",
+      "group": 17,
+      "flags": [],
+      "strong": 0.27,
+      "installed": true
+    },
+    {
+      "id": "olm",
+      "group": 17,
+      "flags": [],
+      "strong": 0.181,
+      "installed": true
+    },
+    {
+      "id": "salamander",
+      "group": 17,
+      "flags": [],
+      "strong": 0.189,
+      "installed": true
+    },
+    {
+      "id": "pillbug",
+      "group": 17,
+      "flags": [],
+      "strong": 0.268,
+      "installed": true
+    },
+    {
+      "id": "sea_slater",
+      "group": 17,
+      "flags": [],
+      "strong": 0.262,
+      "installed": true
+    },
+    {
+      "id": "giant_isopod",
+      "group": 17,
+      "flags": [],
+      "strong": 0.387,
+      "installed": true
+    },
+    {
+      "id": "woodlouse",
+      "group": 17,
+      "flags": [],
+      "strong": 0.264,
+      "installed": true
+    },
+    {
+      "id": "scorpion",
+      "group": 18,
+      "flags": [],
+      "strong": 0.256,
+      "installed": true
+    },
+    {
+      "id": "pseudoscorpion",
+      "group": 18,
+      "flags": [],
+      "strong": 0.225,
+      "installed": true
+    },
+    {
+      "id": "deathstalker",
+      "group": 18,
+      "flags": [],
+      "strong": 0.235,
+      "installed": true
+    },
+    {
+      "id": "deep_shrimp",
+      "group": 18,
+      "flags": [],
+      "strong": 0.211,
+      "installed": true
+    },
+    {
+      "id": "kuruma_prawn",
+      "group": 18,
+      "flags": [],
+      "strong": 0.2,
+      "installed": true
+    },
+    {
+      "id": "mantis_shrimp",
+      "group": 18,
+      "flags": [],
+      "strong": 0.251,
+      "installed": true
+    },
+    {
+      "id": "krill",
+      "group": 18,
+      "flags": [],
+      "strong": 0.166,
+      "installed": true
+    },
+    {
+      "id": "cave_shrimp",
+      "group": 18,
+      "flags": [],
+      "strong": 0.178,
+      "installed": true
+    },
+    {
+      "id": "freshwater_shrimp",
+      "group": 18,
+      "flags": [],
+      "strong": 0.166,
+      "installed": true
+    },
+    {
+      "id": "amphipod",
+      "group": 18,
+      "flags": [],
+      "strong": 0.238,
+      "installed": true
+    },
+    {
+      "id": "striped_shrimp",
+      "group": 18,
+      "flags": [],
+      "strong": 0.17,
+      "installed": true
+    },
+    {
+      "id": "slug",
+      "group": 18,
+      "flags": [],
+      "strong": 0.2,
+      "installed": true
+    },
+    {
+      "id": "snail",
+      "group": 18,
+      "flags": [],
+      "strong": 0.315,
+      "installed": true
+    },
+    {
+      "id": "pond_snail",
+      "group": 19,
+      "flags": [],
+      "strong": 0.335,
+      "installed": true
+    },
+    {
+      "id": "periwinkle",
+      "group": 19,
+      "flags": [],
+      "strong": 0.321,
+      "installed": true
+    },
+    {
+      "id": "turban_shell",
+      "group": 19,
+      "flags": [],
+      "strong": 0.414,
+      "installed": true
+    },
+    {
+      "id": "cave_snail",
+      "group": 19,
+      "flags": [],
+      "strong": 0.315,
+      "installed": true
+    },
+    {
+      "id": "melania",
+      "group": 19,
+      "flags": [],
+      "strong": 0.252,
+      "installed": true
+    },
+    {
+      "id": "apple_snail",
+      "group": 19,
+      "flags": [],
+      "strong": 0.406,
+      "installed": true
+    },
+    {
+      "id": "spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.163,
+      "installed": true
+    },
+    {
+      "id": "jumping_spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.267,
+      "installed": true
+    },
+    {
+      "id": "goliath_birdeater",
+      "group": 19,
+      "flags": [],
+      "strong": 0.398,
+      "installed": true
+    },
+    {
+      "id": "orb_spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.202,
+      "installed": true
+    },
+    {
+      "id": "sea_spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.137,
+      "installed": true
+    },
+    {
+      "id": "purse_spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.294,
+      "installed": true
+    },
+    {
+      "id": "funnel_spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.29,
+      "installed": true
+    },
+    {
+      "id": "cellar_spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.099,
+      "installed": true
+    },
+    {
+      "id": "wasp_spider",
+      "group": 19,
+      "flags": [],
+      "strong": 0.159,
+      "installed": true
+    },
+    {
+      "id": "velvet_mite",
+      "group": 19,
+      "flags": [],
+      "strong": 0.284,
+      "installed": true
+    },
+    {
+      "id": "harvestman",
+      "group": 20,
+      "flags": [],
+      "strong": 0.107,
+      "installed": true
+    },
+    {
+      "id": "huntsman",
+      "group": 20,
+      "flags": [],
+      "strong": 0.24,
+      "installed": true
+    },
+    {
+      "id": "dust_mite",
+      "group": 20,
+      "flags": [],
+      "strong": 0.255,
+      "installed": true
+    },
+    {
+      "id": "cave_spider",
+      "group": 20,
+      "flags": [],
+      "strong": 0.162,
+      "installed": true
+    },
+    {
+      "id": "camel_spider",
+      "group": 20,
+      "flags": [],
+      "strong": 0.266,
+      "installed": true
+    },
+    {
+      "id": "tarantula",
+      "group": 20,
+      "flags": [],
+      "strong": 0.378,
+      "installed": true
+    },
+    {
+      "id": "wheel_spider",
+      "group": 20,
+      "flags": [],
+      "strong": 0.156,
+      "installed": true
+    },
+    {
+      "id": "water_spider",
+      "group": 20,
+      "flags": [],
+      "strong": 0.243,
+      "installed": true
+    },
+    {
+      "id": "fishing_spider",
+      "group": 20,
+      "flags": [],
+      "strong": 0.227,
+      "installed": true
+    },
+    {
+      "id": "giant_squid",
+      "group": 20,
+      "flags": [],
+      "strong": 0.283,
+      "installed": true
+    },
+    {
+      "id": "vampire_squid",
+      "group": 20,
+      "flags": [],
+      "strong": 0.377,
+      "installed": true
+    },
+    {
+      "id": "firefly_squid",
+      "group": 20,
+      "flags": [],
+      "strong": 0.239,
+      "installed": true
+    },
+    {
+      "id": "starfish",
+      "group": 20,
+      "flags": [],
+      "strong": 0.369,
+      "installed": true
+    },
+    {
+      "id": "crinoid",
+      "group": 20,
+      "flags": [],
+      "strong": 0.339,
+      "installed": true
+    },
+    {
+      "id": "amur_star",
+      "group": 20,
+      "flags": [],
+      "strong": 0.365,
+      "installed": true
+    },
+    {
+      "id": "brittle_star",
+      "group": 20,
+      "flags": [],
+      "strong": 0.158,
+      "installed": true
+    },
+    {
+      "id": "earthworm",
+      "group": 21,
+      "flags": [],
+      "strong": 0.136,
+      "installed": true
+    },
+    {
+      "id": "lugworm",
+      "group": 21,
+      "flags": [],
+      "strong": 0.173,
+      "installed": true
+    },
+    {
+      "id": "tube_worm",
+      "group": 21,
+      "flags": [],
+      "strong": 0.197,
+      "installed": true
+    },
+    {
+      "id": "red_worm",
+      "group": 21,
+      "flags": [],
+      "strong": 0.105,
+      "installed": true
+    },
+    {
+      "id": "leech",
+      "group": 21,
+      "flags": [],
+      "strong": 0.19,
+      "installed": true
+    },
+    {
+      "id": "bone_worm",
+      "group": 21,
+      "flags": [],
+      "strong": 0.128,
+      "installed": true
+    },
+    {
+      "id": "pot_worm",
+      "group": 21,
+      "flags": [],
+      "strong": 0.109,
+      "installed": true
+    },
+    {
+      "id": "planarian",
+      "group": 21,
+      "flags": [],
+      "strong": 0.172,
+      "installed": true
+    },
+    {
+      "id": "cumulus",
+      "group": 22,
+      "flags": [],
+      "strong": 0.392,
+      "installed": true
+    },
+    {
+      "id": "cirrus",
+      "group": 22,
+      "flags": [],
+      "strong": 0.182,
+      "installed": true
+    },
+    {
+      "id": "altocumulus",
+      "group": 22,
+      "flags": [],
+      "strong": 0.266,
+      "installed": true
+    },
+    {
+      "id": "stratus",
+      "group": 22,
+      "flags": [
+        "edge"
+      ],
+      "strong": 0.223,
+      "installed": true
+    },
+    {
+      "id": "nimbostratus",
+      "group": 22,
+      "flags": [],
+      "strong": 0.418,
+      "installed": true
+    },
+    {
+      "id": "cumulonimbus",
+      "group": 22,
+      "flags": [],
+      "strong": 0.58,
+      "installed": true
+    },
+    {
+      "id": "sunset_cloud",
+      "group": 22,
+      "flags": [],
+      "strong": 0.342,
+      "installed": true
+    },
+    {
+      "id": "lenticular",
+      "group": 22,
+      "flags": [],
+      "strong": 0.328,
+      "installed": true
+    },
+    {
+      "id": "contrail",
+      "group": 22,
+      "flags": [],
+      "strong": 0.112,
+      "installed": true
+    },
+    {
+      "id": "snow_cloud",
+      "group": 22,
+      "flags": [],
+      "strong": 0.403,
+      "installed": true
+    },
+    {
+      "id": "noctilucent",
+      "group": 22,
+      "flags": [],
+      "strong": 0.318,
+      "installed": true
+    },
+    {
+      "id": "rainbow",
+      "group": 22,
+      "flags": [],
+      "strong": 0.134,
+      "installed": true
+    },
+    {
+      "id": "swallow",
+      "group": 22,
+      "flags": [],
+      "strong": 0.194,
+      "installed": true
+    },
+    {
+      "id": "swift",
+      "group": 22,
+      "flags": [],
+      "strong": 0.167,
+      "installed": true
+    },
+    {
+      "id": "ballooning_spider",
+      "group": 22,
+      "flags": [],
+      "strong": 0.016,
+      "installed": true
+    },
+    {
+      "id": "longhorn",
+      "group": 23,
+      "flags": [],
+      "strong": 0.217,
+      "installed": true
+    },
+    {
+      "id": "ladybug28",
+      "group": 23,
+      "flags": [],
+      "strong": 0.284,
+      "installed": true
+    },
+    {
+      "id": "hercules",
+      "group": 23,
+      "flags": [],
+      "strong": 0.236,
+      "installed": true
+    },
+    {
+      "id": "beach_flea",
+      "group": 23,
+      "flags": [],
+      "strong": 0.209,
+      "installed": true
+    },
+    {
+      "id": "giant_amphipod",
+      "group": 23,
+      "flags": [],
+      "strong": 0.3,
+      "installed": true
+    },
+    {
+      "id": "cave_amphipod",
+      "group": 23,
+      "flags": [],
+      "strong": 0.142,
+      "installed": true
+    },
+    {
+      "id": "cave_springtail",
+      "group": 23,
+      "flags": [],
+      "strong": 0.127,
+      "installed": true
+    },
+    {
+      "id": "lantern_bug",
+      "group": 23,
+      "flags": [],
+      "strong": 0.23,
+      "installed": true
+    }
+  ],
+  "supplemental_sheets": [
+    22,
+    23
+  ],
+  "format": "224x224 WebP alpha",
+  "note": "Generated illustrations; not taxonomic reference photos. The existing encyclopedia photos and species IDs remain unchanged."
+}

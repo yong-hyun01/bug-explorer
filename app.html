@@ -179,6 +179,14 @@ img.px{image-rendering:pixelated}
   .scene .hint{font-size:11px;line-height:1.3}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.place .map-thumb{width:38px;height:26px;object-fit:cover;image-rendering:auto;border-radius:7px;border:1px solid #0002}
+.zone-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:4px 12px 8px}
+.zone-nav[hidden]{display:none}
+.zone-label{font-size:10px;font-weight:900;color:#695c48;white-space:nowrap}
+.zone-btn{font:inherit;font-size:11px;font-weight:800;padding:4px 8px;border:1px solid #e0d3ad;border-radius:10px;background:#fff8e8;color:#705d3c;cursor:pointer;white-space:nowrap}
+.zone-btn.on{background:#3b8c69;color:white;border-color:#327654}
+@media(max-width:480px){.place .map-thumb{width:30px;height:23px}.zone-nav{gap:4px;padding:2px 4px 5px}.zone-btn{padding:3px 6px}}
 </style>
 
 <div class="phone" id="phone">
@@ -199,7 +207,7 @@ img.px{image-rendering:pixelated}
     <div class="acts"><button class="jumpb" data-k="j" id="btnJ">점프</button><button class="catch" data-k="a" id="btnA">잡기<small>휘두르기</small></button></div>
   </div>
   <div class="side" id="side">
-  <div class="places" id="places"></div>
+  <div class="places" id="places"></div><nav class="zone-nav" id="zoneNav" aria-label="지역 내 서식지" hidden></nav>
   <div class="tabs">
     <button class="tab on" data-v="ex"><img class="px" alt="" data-ico="net">탐험</button>
     <button class="tab" data-v="dex"><img class="px" alt="" data-ico="book">도감</button>
@@ -233,6 +241,9 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /*__BUGS_DATA__*/
+/*__HERO_SPRITES__*/
+/*__WORLD_ART__*/
+/*__SPECIES_ART__*/
 const PHOTOS = /*__PHOTOS__*/{};
 
 // ======================= 픽셀 아이콘 =======================
@@ -269,6 +280,7 @@ function icon(name) {
 // 곤충 그림 캐시
 const svgCache = new Map(), imgCache = new Map();
 const BUG = Object.fromEntries(BUGS.map(b => [b.id, b]));
+const bugVector = b => FIELD_GUIDE_ART[b.id] ? FIELD_GUIDE_ART[b.id](b.opt) : T[b.tpl](b.opt);
 // 그림이 200×200 틀 밖으로 나가는 종(긴 다리·큰 턱·촉수 등)은 실제 범위를 재서 viewBox 를 넓힌다. 세 동작 프레임을 합쳐 재므로 애니메이션 중 크기가 흔들리지 않는다
 const boxCache = new Map(); let measureHost = null;
 function bugBox(id) {
@@ -277,7 +289,7 @@ function bugBox(id) {
   const b = BUG[id]; let x0 = 0, y0 = 0, x1 = 200, y1 = 200;
   try {
     for (const f of FRAMES) {
-      setFrame(f); measureHost.innerHTML = T[b.tpl](b.opt); setFrame(0);
+      setFrame(f); measureHost.innerHTML = bugVector(b); setFrame(0);
       const g = measureHost.querySelector('svg>g'); if (!g) continue;
       const r = g.getBBox(); const m = g.getAttribute('transform'); const dy = m ? parseFloat(m.match(/translate\(0 ([-\d.]+)\)/)[1]) || 0 : 0;
       x0 = Math.min(x0, r.x - 6); y0 = Math.min(y0, r.y + dy - 6); x1 = Math.max(x1, r.x + r.width + 6); y1 = Math.max(y1, r.y + r.height + dy + 14);
@@ -288,14 +300,15 @@ function bugBox(id) {
   const vb = side > 200.5 ? `${x0.toFixed(1)} ${y0.toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}` : null;
   boxCache.set(id, vb); return vb;
 }
-function bugURL(id, frame) { const k = id + '#' + (frame || 0); if (!svgCache.has(k)) { const b = BUG[id]; const vb = bugBox(id); setFrame(frame || 0); let svg = T[b.tpl](b.opt); setFrame(0); if (vb) svg = svg.replace('viewBox="0 0 200 200"', `viewBox="${vb}"`); svgCache.set(k, 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); } return svgCache.get(k); }
-function bugImg(id, frame) { const k = id + '#' + (frame || 0); if (!imgCache.has(k)) { const im = new Image(); im.src = bugURL(id, frame); imgCache.set(k, im); } return imgCache.get(k); }
+function vectorBugURL(id, frame) { const k = id + '#' + (frame || 0); if (!svgCache.has(k)) { const b = BUG[id]; const vb = bugBox(id); setFrame(frame || 0); let svg = bugVector(b); setFrame(0); if (vb) svg = svg.replace('viewBox="0 0 200 200"', `viewBox="${vb}"`); svgCache.set(k, 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); } return svgCache.get(k); }
+function bugURL(id, frame) { return SPECIES_ART[id] || premiumBugURL(id, frame) || vectorBugURL(id, frame); }
+function bugImg(id, frame) { if (SPECIES_ART[id]) frame=0; const k = id + '#' + (frame || 0); if (!imgCache.has(k)) { const im = new Image(); im.onerror = () => { im.onerror = null; im.src = vectorBugURL(id, frame); }; im.src = bugURL(id, frame); imgCache.set(k, im); } return imgCache.get(k); }
 const bmpCache = new Map();
 function bugBitmap(id, frame) { // 조명 필터 SVG 를 좌우 반전해 그리면 크롬이 검게 칠하므로, 변형 없이 비트맵으로 구운 뒤 그 비트맵을 변형해 그린다
-  const k = id + '#' + (frame || 0);
+  if (SPECIES_ART[id]) frame=0; const k = id + '#' + (frame || 0);
   if (bmpCache.has(k)) return bmpCache.get(k);
   const im = bugImg(id, frame); if (!(im.complete && im.naturalWidth)) return frame ? bugBitmap(id, 0) : null;
-  const c = document.createElement('canvas'); c.width = c.height = 224; c.getContext('2d').drawImage(im, 0, 0, 224, 224); bmpCache.set(k, c); return c;
+  const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(im, 0, 0, 256, 256); bmpCache.set(k, c); return c;
 }
 const FRAMES = [0, 1, 0, 3]; // 중립 → 앞 → 중립 → 뒤
 const BIG = new Set(['hercules', 'atlas_moth', 'titan_beetle', 'goliath_birdeater', 'giant_stick', 'morpho', 'cumulus', 'cirrus', 'altocumulus', 'stratus', 'nimbostratus', 'cumulonimbus', 'sunset_cloud', 'lenticular', 'contrail', 'snow_cloud', 'noctilucent', 'rainbow', 'scorpion', 'slug', 'giant_squid', 'anglerfish', 'jellyfish', 'mole', 'giant_isopod', 'sea_spider', 'tube_worm', 'grub', 'queen_ant', 'golden_ring', 'great_purple', 'mt_swallow', 'blue_band', 'giant_hornet', 'luna_long', 'starfish', 'lugworm', 'rhino', 'rhino_f', 'stag', 'stag_saw', 'stag_king', 'stag_true', 'swallowtail', 'swallowtail2', 'black_sw', 'monarch', 'peacock', 'mantis', 'mantis_big', 'mantis_brown', 'stick', 'waterbug', 'emperor', 'luna', 'locust', 'katydid', 'centipede', 'earthworm', 'hornet', 'hawkmoth', 'cicada_black', 'silkworm', 'swallow_cat']);
@@ -329,6 +342,22 @@ const PLACES = [
   { id: 'rainforest', name: '열대우림', hint: '큰 잎 뒤와 덩굴을 살펴요', sky: ['#8FD0B0', '#DDF5D2'], nightSky: ['#06141A', '#0E2A28'] },
 ];
 
+
+const REGIONS = [
+  { id:'meadow', name:'풀밭', places:['meadow'] },
+  { id:'woodlands', name:'산림', places:['forest','mountain','rocks'] },
+  { id:'freshwater', name:'민물', places:['pond','wetland','stream','river','valley'] },
+  { id:'homestead', name:'집과 정원', places:['yard','home'] },
+  { id:'sea', name:'바닷가', places:['sea'] },
+  { id:'sky', name:'하늘', places:['sky'] },
+  { id:'deepsea', name:'심해', places:['deepsea'] },
+  { id:'subterranean', name:'지하', places:['underground','cave'] },
+  { id:'desert', name:'사막', places:['desert'] },
+  { id:'rainforest', name:'열대우림', places:['rainforest'] },
+];
+const regionOf = place => REGIONS.find(r => r.places.includes(place));
+const placeById = id => PLACES.find(p => p.id === id);
+const regionContains = (regionId,b) => REGIONS.find(r => r.id === regionId)?.places.some(p => b.place.includes(p)) || false;
 // ======================= 저장 =======================
 let S;
 function fresh() { return { caught: {}, seen: [], recent: [], sound: true, place: 'meadow', night: false, total: 0 }; }
@@ -353,7 +382,7 @@ const cv = $('cv'), ctx = cv.getContext('2d');
 function resize() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
 new ResizeObserver(resize).observe(cv); resize();
 let bugs = [], spawnT = .5, net = null, t = 0, last = performance.now() / 1000, puffs = [], misses = [], sparkles = [];
-document.addEventListener('visibilitychange', () => { if (!document.hidden) last = performance.now() / 1000; }); // 숨겨진 동안의 시간은 건너뛴다
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearInputs(); else last = performance.now() / 1000; }); // 숨겨진 동안의 시간은 건너뛴다
 let cam = (WW - W) / 2, camTarget = cam;
 // 탐험가 (심해에서는 잠수부). 키패드로 움직이고 잠자리채를 휘둘러 잡는다.
 const player = { x: WW / 2, y: 0, vy: 0, py: 220, gy: GROUND + 8, dir: 1, face: 1, vx: 0, vfy: 0, vgy: 0, skid: 0, moving: false, runT: 0, swing: 0, cd: 0, walk: 0, happy: 0, oops: 0, land: 0, blink: 0, blinkT: 2.5, dustT: 0, air: false };
@@ -375,6 +404,8 @@ function wary(b) { return [.12, .24, .38][b.rare]; }
 function flee(u) { if (u.leave || u.startle > 0) return; u.startle = .12; u.sqz = u.b.move === 'hop' ? .8 : 1.12; } // 놀람: 잠깐 움찔하고(찌그러짐) 나서 달아난다
 function fleeNow(u) { u.leave = true; u.st = 'go'; u.dir = (u.x - player.x) >= 0 ? 1 : -1; u.vx *= 1.6; u.alert = false; if (u.b.move === 'hop') { u.hopV = -rnd(220, 320); u.sqz = 1.3; } }
 // 나는 곤충의 습성: 나비·나방은 나풀나풀, 잠자리는 급가속과 정지 비행, 벌·파리는 지그재그, 나머지는 보통
+const SPECIES_SIDE_OVERRIDES = new Set(["hercules","beach_flea","giant_amphipod","cave_amphipod","treehopper"]);
+const isSideBug = b => SIDE.has(b.tpl) || (SPECIES_ART[b.id] && SPECIES_SIDE_OVERRIDES.has(b.id)) || (["ladybug","rhino","mantis"].includes(b.id) && !!premiumBugURL(b.id,0));
 function flyStyle(b) { return b.move !== 'fly' ? '' : (b.tpl === 'butterfly' || b.tpl === 'moth') ? 'flutter' : b.tpl === 'dragonfly' ? 'dart' : (b.tpl === 'bee' || b.tpl === 'fly') ? 'buzz' : 'plain'; }
 function spawnable() { const dk = placeOf().dark; return BUGS.filter(b => b.place.includes(S.place) && (dk || b.time === 'both' || (S.night ? b.time === 'night' : b.time === 'day'))); }
 // 출현 가중치: 희귀해도 너무 안 나오지 않게, 아직 못 잡은 곤충은 더 자주 나오게
@@ -395,10 +426,39 @@ function spawn() {
     st: 'go', stT: rnd(1, 3), style: flyStyle(b), hy: y, hop2: 0, crouch: 0, startle: 0, look: 0, lookT: 0 }); // 속도·회전·탄성·행동 상태
   for (let i = 0; i < 10; i++) sparkles.push({ x: x + rnd(-20, 20), y: y + rnd(-20, 20), t: 0, life: rnd(.4, .8) });
 }
+
+function changeArea(id, entry = 0) {
+  if (S.place === id || !placeById(id)) return false;
+  S.place = id;
+  bugs = []; spawnT = .3; net = null; puffs = []; misses = []; sparkles = [];
+  Object.assign(player, {x:entry > 0 ? 90 : entry < 0 ? WW-90 : WW/2, y:0, vy:0,
+    py:220, gy:GROUND+8, vx:0, vfy:0, vgy:0, skid:0, moving:false, runT:0,
+    swing:0, cd:0, happy:0, oops:0, land:0, air:false});
+  pose.jumpPrep = 0;
+  if (entry) { player.dir = entry; player.face = entry; }
+  cam = camTarget = clamp(player.x - W/2, 0, WW-W);
+  save(); renderPlaces(); renderScene(); preloadFrames();
+  worldArtImage(id);
+  const r = regionOf(id), index = r.places.indexOf(id);
+  if (index>0) worldArtImage(r.places[index-1]);
+  if (index<r.places.length-1) worldArtImage(r.places[index+1]);
+  if (entry) toast(placeById(id).name + '에 도착했어요!');
+  else beep(SND.tap);
+  return true;
+}
+function traverseRegion(ix) {
+  if (!ix || !$('modal').hidden || player.y < 0 || pose.jumpPrep > 0) return false;
+  const region = regionOf(S.place);
+  if (!region || region.places.length < 2) return false;
+  const index = region.places.indexOf(S.place);
+  if (ix>0 && player.x>=WW-30 && index<region.places.length-1) return changeArea(region.places[index+1],1);
+  if (ix<0 && player.x<=30 && index>0) return changeArea(region.places[index-1],-1);
+  return false;
+}
 function tick() {
   const now = performance.now() / 1000, dt = Math.min(.1, now - last); last = now; t += dt;
   // 탐험가 조작: 입력 방향으로 가속하고, 손을 떼면 미끄러지듯 감속한다 (물속·하늘은 더 둥실하게)
-  const free = isFree(), spd = 150;
+  const free = isFree(), spd = heroMoveSpeed(S.place);
   const ix = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), iy = (keys.d ? 1 : 0) - (keys.u ? 1 : 0);
   const accel = free ? 5 : 13, damp = free ? 3 : 15;
   player.vx += (ix * spd - player.vx) * Math.min(1, (ix ? accel : damp) * dt); if (!ix && Math.abs(player.vx) < 2) player.vx = 0;
@@ -407,6 +467,7 @@ function tick() {
     player.dir = ix;
   }
   const nx = clamp(player.x + player.vx * dt, 30, WW - 30); if (nx !== player.x + player.vx * dt) player.vx = 0; player.x = nx;
+  if (traverseRegion(ix)) { requestAnimationFrame(tick); return; }
   player.face += (player.dir - player.face) * Math.min(1, dt * 12); // 몸 돌리기는 부드럽게
   const speedK = Math.abs(player.vx) / spd;
   player.moving = speedK > .08;
@@ -428,6 +489,7 @@ function tick() {
   player.blinkT -= dt; if (player.blinkT <= 0) { player.blink = .12; player.blinkT = rnd(2, 4.5); } player.blink = Math.max(0, player.blink - dt);
   if (free && player.moving && Math.random() < .25) puffs.push({ x: player.x - player.dir * 8, y: player.py - 40, vx: rnd(-10, 10), vy: -50, t: 0, life: 1.1, s: rnd(2, 5), c: placeOf().fly ? 'rgba(255,255,255,.9)' : 'rgba(200,230,255,.75)' });
   updatePose(dt);
+  updateHeroMotion(dt);
   camTarget = clamp(player.x - W / 2 + player.vx * .3, 0, WW - W); // 가는 방향을 조금 앞서 본다
   if (player.swing > 0) player.swing -= dt; if (player.cd > 0) player.cd -= dt;
   if (keys.a && player.cd <= 0) swingNet();
@@ -482,10 +544,10 @@ function tick() {
     u.sqz += (1 - u.sqz) * Math.min(1, 9 * dt);
     u.face += (u.dir - u.face) * Math.min(1, dt * (m === 'fly' ? 7 : 5));
     let trot; const pitch = Math.atan2(u.vyv, Math.abs(u.vxv) + 50);
-    if (SIDE.has(u.b.tpl)) trot = (m === 'fly' || m === 'swim' || m === 'glide') ? pitch * .5 : 0;
+    if (isSideBug(u.b)) trot = (m === 'fly' || m === 'swim' || m === 'glide') ? pitch * .5 : 0;
     else if (m === 'fly' || m === 'glide') trot = u.face * .22 + pitch * (u.style === 'flutter' ? .6 : .35) * u.face;
     else trot = u.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-    u.look += (((u.st === 'pause' && m !== 'still') ? u.lookT * .35 : 0) - u.look) * Math.min(1, dt * 4); trot += u.look * (SIDE.has(u.b.tpl) ? .5 : 1); // 멈춰서 둘러보기
+    u.look += (((u.st === 'pause' && m !== 'still') ? u.lookT * .35 : 0) - u.look) * Math.min(1, dt * 4); trot += u.look * (isSideBug(u.b) ? .5 : 1); // 멈춰서 둘러보기
     const K = 70, C = 2 * Math.sqrt(K) * .75; u.rotV += ((trot - u.rot) * K - u.rotV * C) * dt; u.rot += u.rotV * dt; // 감쇠 스프링: 방향을 바꿀 때 살짝 넘쳤다가 돌아온다
     u.wob += dt * (Math.abs(u.vxv) * .18 + 2.5);
     { const spdK = Math.min(1, Math.hypot(u.vxv, u.vyv) / 60); const fps = m === 'fly' ? (u.style === 'flutter' ? 5 + 5 * spdK : u.style === 'dart' ? 12 : 8 + 6 * spdK) : m === 'swim' ? 3 + 6 * spdK : m === 'hop' ? (u.hop < 0 ? 9 : u.crouch > 0 ? 0 : 4) : 2 + 7 * spdK; if (m !== 'still') u.animT = (u.animT || 0) + fps * dt; } // 날갯짓·다리 놀림은 속도에 비례
@@ -506,6 +568,7 @@ function draw() {
   ctx.setTransform(cv.width / W, 0, 0, cv.height / VH, 0, -OY * cv.height / VH); ctx.imageSmoothingEnabled = true;
   const P = placeOf(), N = S.night && !P.dark, sky = N ? P.nightSky : P.sky;
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, sky[0]); g.addColorStop(1, sky[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (drawPaintedMap(P, N)) { drawActors(); finishDraw(); return; }
   if (P.id === 'deepsea') { drawDeepSea(); drawActors(); return; }
   if (P.id === 'underground') { drawUnderground(); drawActors(); return; }
   if (P.id === 'home') { drawHome(N); drawActors(); return; }
@@ -583,6 +646,24 @@ function draw() {
   if (N) { ctx.fillStyle = 'rgba(10,15,40,.35)'; ctx.fillRect(0, 0, W, H); }
   drawActors(); finishDraw();
 }
+
+const WINGED_ART = new Set(['butterfly','moth','dragonfly','bee','fly','lacewing','mayfly']);
+function drawSpeciesBitmap(img, u, w, h) {
+  // New static species illustrations retain the existing world movement engine.
+  // Fold wings around a fixed central body strip for a continuous flight cycle.
+  if (!SPECIES_ART[u.b.id] || u.b.move !== 'fly' || !WINGED_ART.has(u.b.tpl) || isSideBug(u.b)) {
+    ctx.drawImage(img,-w/2,-h/2,w,h);
+    return;
+  }
+  const iw=img.width, ih=img.height;
+  const body=Math.max(2,Math.round(iw*((u.b.tpl==='bee'||u.b.tpl==='fly') ? .30 : .16)));
+  const left=Math.floor((iw-body)/2), right=iw-left-body;
+  const bw=w*body/iw, lw=w*left/iw, rw=w*right/iw;
+  const fold=.58+.42*Math.abs(Math.cos((u.animT||0)*Math.PI/2));
+  ctx.drawImage(img,0,0,left,ih,-bw/2-lw*fold,-h/2,lw*fold,h);
+  ctx.drawImage(img,left,0,body,ih,-bw/2,-h/2,bw,h);
+  ctx.drawImage(img,left+body,0,right,ih,bw/2,-h/2,rw*fold,h);
+}
 function drawActors() {
   const N = S.night && !placeOf().dark;
   // 등장 반짝임
@@ -608,9 +689,9 @@ function drawActors() {
     const wobble = (m === 'crawl' || m === 'hop') ? Math.sin(u.wob * 2) * .07 * movingK : m === 'swim' ? Math.sin(u.wob) * .06 : m === 'fly' || m === 'glide' ? Math.sin(t * 2 + u.ph) * .08 : 0;
     const breathe = still || movingK < .2 ? 1 + Math.sin(t * 3 + u.ph) * .02 : 1;
     ctx.scale((2 - u.sqz) * breathe, u.sqz * breathe); // 탄성(찌그러짐·늘어남)
-    if (SIDE.has(u.b.tpl)) { const f = u.face || u.dir; ctx.scale(Math.sign(f) * Math.max(.12, Math.abs(f)), 1); ctx.rotate(u.rot * Math.sign(f) + wobble); } // 옆모습: 몸을 돌리는 동안 얇아졌다 펴진다
+    if (isSideBug(u.b)) { const f = u.face || u.dir; ctx.scale(Math.sign(f) * Math.max(.12, Math.abs(f)), 1); ctx.rotate(u.rot * Math.sign(f) + wobble); } // 옆모습: 몸을 돌리는 동안 얇아졌다 펴진다
     else ctx.rotate(u.rot + wobble);
-    if (img) ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    if (img) drawSpeciesBitmap(img,u,w,h);
     ctx.restore();
   });
   if (!playerDrawn) drawPlayer();
@@ -746,13 +827,114 @@ function ik2(x0, y0, tx, ty, l1, l2) { // 2관절 IK: 팔꿈치가 뒤·아래�
   const base = Math.atan2(dx, dy), al = Math.acos(clamp((l1 * l1 + dd * dd - l2 * l2) / (2 * l1 * dd), -1, 1)), be = Math.acos(clamp((l1 * l1 + l2 * l2 - dd * dd) / (2 * l1 * l2), -1, 1));
   return [base - al, Math.PI - be];
 }
+// B explorer atlas rendering: existing simulation remains authoritative.
+const bSpriteImages = new Map();
+if (typeof HERO_B_ATLASES !== 'undefined') {
+  for (const [name, atlas] of Object.entries(HERO_B_ATLASES)) {
+    const bitmap = new Image();
+    bitmap.src = atlas.src;
+    bSpriteImages.set(name, bitmap);
+  }
+}
+function heroEnvironment(placeId) {
+  if (placeId === 'sky') return 'sky';
+  if (placeId === 'deepsea') return 'deepsea';
+  if (['river','stream','pond','wetland','valley','sea'].includes(placeId)) return 'river';
+  if (['underground','cave','rocks'].includes(placeId)) return 'underground';
+  return 'land';
+}
+function heroMoveSpeed(map) {
+  return {sky:135,deepsea:118,river:100,underground:84,land:150}[heroEnvironment(map)];
+}
+let bMotionPhase = 0, bMotionPlace = '';
+function updateHeroMotion(dt) {
+  const map = S.place;
+  if (map !== bMotionPlace) { bMotionPlace = map; bMotionPhase = 0; }
+  const env = heroEnvironment(map);
+  const speed = Math.hypot(player.vx, isFree() ? player.vfy : player.vgy);
+  // Advance the locomotion clock by distance, not render frame count.
+  const stride = env === 'river' ? 47 : env === 'underground' ? 42 : player.runT > .5 ? 80 : 58;
+  const rate = env === 'sky' ? .70 + speed / 400 : env === 'deepsea' ? .72 + speed / 180 : player.moving ? Math.min(2.3,speed / stride) : 0;
+  bMotionPhase = (bMotionPhase + Math.max(0,dt) * rate) % 1;
+}
+function selectHeroSprite(map, state) {
+  const env = heroEnvironment(map), phase = Math.max(0, state.phase % 1);
+  const swing = state.swing > 0;
+  const swingProgress = Math.max(0, Math.min(.9999, 1 - state.swing / SWING_T));
+  if (env !== 'land') {
+    // Each environment has its own 4-frame movement + 4-frame catch row.
+    const frame = swing ? 4 + Math.floor(swingProgress * 4) :
+      (env === 'sky' || env === 'deepsea' || state.moving || state.y < 0) ? Math.floor(phase * 4) : 0;
+    return {key:env, frame, env};
+  }
+  if (swing) return {key:'catch',frame:Math.floor(swingProgress * 8),env};
+  if (state.prep > 0) return {key:'jump',frame:state.prep > .04 ? 1 : 2,env};
+  if (state.y < 0 || state.vy !== 0) return {key:'jump',frame:state.vy < -120 ? 3 : state.vy > 120 ? 5 : 4,env};
+  if (state.land > 0) return {key:'jump',frame:state.land > .08 ? 6 : 7,env};
+  if (state.moving) {
+    const running = state.runT > .50 && state.speed > 85;
+    return {key:running ? 'run' : 'walk',frame:Math.floor(phase * 8),env};
+  }
+  return {key:'catch',frame:0,env};
+}
+function drawHeroSprite() {
+  if (typeof HERO_B_ATLASES === 'undefined') return false;
+  const current = selectHeroSprite(S.place, {phase:bMotionPhase, swing:player.swing, prep:pose.jumpPrep, y:player.y, vy:player.vy, land:player.land, moving:player.moving, runT:player.runT, speed:Math.hypot(player.vx,player.vgy)});
+  const atlas = HERO_B_ATLASES[current.key], bitmap = bSpriteImages.get(current.key);
+  if (!atlas || !bitmap || !bitmap.complete || !bitmap.naturalWidth) return false;
+  const {env,frame} = current, free = isFree(), dir = player.dir || 1;
+  const x = player.x - cam, groundY = free ? player.py + 30 : player.gy + player.y;
+  const size = 120, anchor = atlas.anchors[frame] || [.47414,.94866];
+  const cell = atlas.cell, sx = (frame % 4) * cell, sy = Math.floor(frame / 4) * cell;
+  const lift = free ? Math.sin(t * (env === 'sky' ? 2.5 : 3.1)) * 2.5 : 0;
+  ctx.save();
+  if (!free) {
+    ctx.fillStyle = 'rgba(0,0,0,.21)';
+    ctx.beginPath(); ctx.ellipse(x,player.gy + 3, Math.max(11,24 + player.y*.09),5,0,0,Math.PI*2); ctx.fill();
+  }
+  // Overlay equipment effects anchored to the same player coordinate.
+  if (env === 'sky') {
+    const bx = x-dir*18+Math.sin(t*1.8)*4, by = Math.max(OY+16,groundY-137+Math.sin(t*2)*2);
+    ctx.strokeStyle='#f7e7bf'; ctx.lineWidth=1.4; ctx.beginPath();
+    ctx.moveTo(x-dir*12,groundY-67); ctx.quadraticCurveTo(bx-dir*6,(groundY-67+by)/2,bx,by+17);ctx.stroke();
+    const balloon=ctx.createRadialGradient(bx-5,by-7,1,bx,by,20);
+    balloon.addColorStop(0,'#ffc1a2');balloon.addColorStop(.45,'#ef7866');balloon.addColorStop(1,'#ac3d49');
+    ctx.fillStyle=balloon;ctx.strokeStyle='#8c4145';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(bx,by,15.5,18,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#bd4f4c';ctx.beginPath();ctx.moveTo(bx-3,by+16);ctx.lineTo(bx+3,by+16);ctx.lineTo(bx,by+21);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.64)';ctx.beginPath();ctx.ellipse(bx-5,by-6,3,5,-.35,0,Math.PI*2);ctx.fill();
+  }
+  if (env === 'underground') {
+    // Project a small soft headlamp beam in the direction of exploration.
+    const lx = x + dir*18, ly = groundY-84, reach=82;
+    const glow=ctx.createLinearGradient(lx,ly,lx+dir*reach,ly+4);glow.addColorStop(0,'rgba(255,229,164,.37)');glow.addColorStop(1,'rgba(255,236,186,0)');
+    ctx.fillStyle=glow;ctx.beginPath();ctx.moveTo(lx,ly-5);ctx.lineTo(lx+dir*reach,ly-25);ctx.lineTo(lx+dir*reach,ly+39);ctx.closePath();ctx.fill();
+  }
+  if (env === 'deepsea') {
+    ctx.strokeStyle='rgba(192,239,248,.68)';ctx.lineWidth=1;
+    for(let i=0;i<4;i++){const step=(t*18+i*16)%64, px=x+dir*(15+Math.sin(t*2+i)*5),py=groundY-68-step;ctx.beginPath();ctx.arc(px,py,2+(i%3),0,Math.PI*2);ctx.stroke();}
+  }
+  ctx.translate(x,groundY+lift);
+  // Facing is mirrored without squeezing the sprite like a paper turn.
+  ctx.scale(dir,1);
+  if(free)ctx.rotate(Math.max(-.08,Math.min(.08,player.vfy*.0006))*dir);
+  ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(bitmap,sx,sy,cell,cell,-anchor[0]*size,-anchor[1]*size,size,size);
+  ctx.restore();
+  if (env === 'river' && !free && player.y >= -.1) {
+    ctx.save();ctx.strokeStyle='rgba(228,249,255,.67)';ctx.lineWidth=1.2;
+    for(let k=0;k<2;k++){const rr=8+(t*(player.moving?27:12)+k*11)%23;ctx.beginPath();ctx.ellipse(x,player.gy+1,rr,rr*.28,0,0,Math.PI*2);ctx.stroke();}
+    ctx.restore();
+  }
+  return true;
+}
 function drawPlayer() {
+  if (drawHeroSprite()) return;
   const P = pose, free = isFree(), fly = !!placeOf().fly, dive = free && !fly, x = player.x - cam, d = player.dir;
   const baseY = free ? player.py + 30 : player.gy + player.y;
   const happy = player.happy > 0, oops = player.oops > 0 && !happy, hop = happy ? Math.abs(Math.sin(t * 12)) * 8 : 0;
   const sq = player.land > 0 ? 1 + player.land * 1.3 : P.stretch > 0 ? 1 - P.stretch * 1.1 : (player.y < 0 ? 0.96 : 1);
   const sh = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
-  const fur = '#EDA054', furL = '#FBE3BE', dark = '#2A2420', jacket = dive ? '#2E6FA8' : '#55683F', jacketD = dive ? '#1E4A74' : '#3A4A2C', wrap = '#A8A49A', shoe = '#2E2C32', red = '#C83A32', bagC = '#8A5A2B';
+  const fur = '#EAA064', furL = '#FFF0D5', dark = '#3B2A26', jacket = dive ? '#2E7DA8' : '#458E80', jacketD = dive ? '#245C78' : '#2D6057', wrap = '#D9BE96', shoe = '#503C32', red = '#E88A48', bagC = '#AD7847';
   const seg = (ax, ay, bx, by, w, c) => { ctx.lineCap = 'round'; ctx.strokeStyle = dark; ctx.lineWidth = w + 2.4; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.strokeStyle = sh(c, .8); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.strokeStyle = sh(c, 1.1); ctx.lineWidth = w * .38; ctx.beginPath(); ctx.moveTo(ax - w * .2, ay); ctx.lineTo(bx - w * .2, by); ctx.stroke(); };
   const limb = (x0, y0, a1, l1, a2, l2, w1, w2, c1, c2) => { const [kx, ky, ex, ey] = fk(x0, y0, a1, l1, a2, l2); seg(kx, ky, ex, ey, w2, c2); seg(x0, y0, kx, ky, w1, c1); return [kx, ky, ex, ey]; };
   const bandage = (ex, ey, hx, hy) => { ctx.strokeStyle = sh(wrap, .62); ctx.lineWidth = 1; for (let i = 1; i <= 3; i++) { const k = i / 4, px = ex + (hx - ex) * k, py = ey + (hy - ey) * k; ctx.beginPath(); ctx.moveTo(px - 3.2, py); ctx.lineTo(px + 3.2, py); ctx.stroke(); } };
@@ -805,6 +987,9 @@ function drawPlayer() {
   ctx.beginPath(); ctx.moveTo(-20, SH + 2); ctx.quadraticCurveTo(-26, HIP - 6, -18, HIP + 5); ctx.lineTo(18, HIP + 5); ctx.quadraticCurveTo(26, HIP - 6, 20, SH + 2); ctx.quadraticCurveTo(0, SH - 4, -20, SH + 2); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(1, SH + 3, 19, 6, 0, 0, Math.PI); ctx.fill(); // 머리 밑 그늘
   ctx.fillStyle = furL; ctx.beginPath(); ctx.moveTo(-7, SH + 2); ctx.quadraticCurveTo(0, SH + 13, 7, SH + 2); ctx.quadraticCurveTo(0, SH, -7, SH + 2); ctx.fill(); // 목 아래 크림털
+  // Orange neckerchief visually separates head and field jacket.
+  ctx.fillStyle='#e88d48';ctx.strokeStyle='#8b532f';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.moveTo(-11,SH+1);ctx.quadraticCurveTo(0,SH+8,11,SH+1);ctx.lineTo(8,SH+7);ctx.lineTo(2,SH+13);ctx.lineTo(-2,SH+7);ctx.lineTo(-8,SH+7);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.strokeStyle = jacketD; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, SH + 5); ctx.lineTo(0, HIP + 3); ctx.stroke(); ctx.strokeStyle = '#9A9AA2'; ctx.lineWidth = .8; ctx.setLineDash([1.5, 1.5]); ctx.beginPath(); ctx.moveTo(0, SH + 6); ctx.lineTo(0, HIP + 2); ctx.stroke(); ctx.setLineDash([]); // 지퍼
   ctx.strokeStyle = sh(jacket, .62); ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(-17, SH + 4); ctx.lineTo(-6, HIP - 2); ctx.moveTo(17, SH + 4); ctx.lineTo(6, HIP - 2); ctx.stroke(); ctx.strokeStyle = sh(jacket, 1.25); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-16, SH + 5); ctx.lineTo(-5.5, HIP - 2); ctx.moveTo(16, SH + 5); ctx.lineTo(5.5, HIP - 2); ctx.stroke(); // 배낭 어깨끈 두 줄
   ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.roundRect(-14, SH + 7, 4.5, 16, 2.2); ctx.fill(); // 재킷 하이라이트
@@ -819,44 +1004,81 @@ function drawPlayer() {
   const tx = lerp(fxF, gx0, P.grip), ty = lerp(fyF, gy0, P.grip);
   const [ia, ib] = ik2(9, SH + 3, tx, ty, HB.up, HB.fore);
   const [exF, eyF, hxF, hyF] = limb(9, SH + 3, ia, HB.up, ib, HB.fore, 9.5, 8, jacket, wrap); bandage(exF, eyF, hxF, hyF);
-  // ---- 머리: 크고 둥근 시바 얼굴 + 후드 (귀가 후드 위로). 목에서 회전(head), 시선(look)에 따라 얼굴 요소가 앞뒤로 ----
+  // Explorer art pilot: soft fur silhouette, amber canvas cap and readable expressions.
   ctx.save(); ctx.translate(2 + P.look * 1.5, SH - 21 + P.headY); ctx.rotate(P.head);
-  ctx.fillStyle = jacketD; ctx.strokeStyle = dark; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.ellipse(-3 - P.hood * 10, 0, 27, 26, 0, 0, 6.3); ctx.fill(); ctx.stroke(); // 후드 뒷부분 (관성으로 살짝 밀린다)
-  for (const ex2 of [-16, 10]) { // 귀: 후드 위로 솟은 삼각 귀, 안쪽 주황. 관성(ears)으로 함께 흔들리고 뒤 귀는 가끔 쫑긋
-    ctx.save(); ctx.translate(ex2, -15); ctx.rotate(P.ears * (ex2 < 0 ? .9 : .7) + (ex2 < 0 && P.ear > 0 ? -Math.sin(P.ear / .2 * Math.PI) * .35 : 0));
-    ctx.fillStyle = jacket; ctx.beginPath(); ctx.moveTo(-8, 0); ctx.quadraticCurveTo(-3, -14, 1, -22); ctx.quadraticCurveTo(6, -14, 10, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = sh(fur, 1.05); ctx.beginPath(); ctx.moveTo(-3.5, -2); ctx.quadraticCurveTo(0, -10, 1, -15); ctx.quadraticCurveTo(2.5, -10, 5.5, -2); ctx.closePath(); ctx.fill();
+  const lk = P.look * 2;
+  ctx.lineJoin = 'round';
+  // Back collar, soft triangular ears with fur-coloured rim.
+  ctx.fillStyle = jacketD; ctx.strokeStyle = dark; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.ellipse(-4 - P.hood * 5, 14, 24, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  for (const ex2 of [-16, 13]) {
+    ctx.save(); ctx.translate(ex2, -14);
+    ctx.rotate(P.ears * (ex2 < 0 ? .9 : .7) + (ex2 < 0 && P.ear > 0 ? -Math.sin(P.ear / .2 * Math.PI) * .35 : 0));
+    const eg=ctx.createLinearGradient(-8,-18,8,2); eg.addColorStop(0,'#ffd297'); eg.addColorStop(.58,fur); eg.addColorStop(1,'#af613e');
+    ctx.fillStyle=eg; ctx.strokeStyle=dark; ctx.lineWidth=1.8;
+    ctx.beginPath(); ctx.moveTo(-9,3); ctx.quadraticCurveTo(-9,-12,-2,-24); ctx.quadraticCurveTo(0,-27,4,-22); ctx.quadraticCurveTo(12,-10,12,3); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#dc8a78'; ctx.beginPath(); ctx.moveTo(-4,-1); ctx.quadraticCurveTo(-4,-10,0,-20); ctx.quadraticCurveTo(6,-13,7,-1); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='rgba(255,244,211,.7)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(-6,-9); ctx.lineTo(-2,-20); ctx.stroke();
     ctx.restore();
   }
-  const hg = ctx.createRadialGradient(-7, -9, 4, 0, 0, 29); hg.addColorStop(0, sh(jacket, 1.22)); hg.addColorStop(1, sh(jacket, .68));
-  ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, 28, 27, 0, 0, 6.3); ctx.fill(); ctx.stroke(); // 후드 앞면 (얼굴을 감싸는 테두리)
-  const lk = P.look * 2;
-  const fg = ctx.createRadialGradient(-4 + lk, -7, 3, lk, 2, 23); fg.addColorStop(0, sh(fur, 1.1)); fg.addColorStop(1, sh(fur, .84));
-  ctx.fillStyle = fg; ctx.strokeStyle = dark; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.ellipse(3 + lk * .5, 3, 21, 20, 0, 0, 6.3); ctx.fill(); ctx.stroke(); // 얼굴
-  ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(10 + lk, 9, 12, 9.5, 0, 0, 6.3); ctx.fill(); ctx.beginPath(); ctx.ellipse(-8 + lk, 7, 6.5, 5.5, 0, 0, 6.3); ctx.fill(); // 주둥이·볼
-  ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(-4 + lk, -10, 3.8, 2.6, 0, 0, 6.3); ctx.ellipse(10 + lk, -10, 3.8, 2.6, 0, 0, 6.3); ctx.fill(); // 눈썹 무늬
-  // 눈: 크고 또렷한 검은 눈 + 하이라이트 둘. 깜빡임은 둥근 선, 기쁠 땐 웃는 눈
-  const eyeY = -3, eyes = [-4.5 + lk, 10.5 + lk];
-  if (player.blink > 0) { ctx.strokeStyle = dark; ctx.lineWidth = 1.8; for (const ex of eyes) { ctx.beginPath(); ctx.arc(ex, eyeY - 1, 3.4, .25, Math.PI - .25); ctx.stroke(); } }
-  else if (happy) { ctx.strokeStyle = dark; ctx.lineWidth = 2; for (const ex of eyes) { ctx.beginPath(); ctx.arc(ex, eyeY + 1.5, 3.6, Math.PI + .3, -.3); ctx.stroke(); } }
-  else { for (const ex of eyes) { ctx.fillStyle = '#1E1A1C'; ctx.beginPath(); ctx.ellipse(ex, eyeY, 3.4, 3.8, 0, 0, 6.3); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + 1.2 + P.look * .6, eyeY - 1.4, 1.35, 0, 6.3); ctx.fill(); ctx.beginPath(); ctx.arc(ex - 1 + P.look * .6, eyeY + 1.4, .7, 0, 6.3); ctx.fill(); } }
-  if (oops) { ctx.strokeStyle = dark; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(eyes[0] - 3, eyeY - 5.5); ctx.lineTo(eyes[0] + 3, eyeY - 7.5); ctx.moveTo(eyes[1] + 3, eyeY - 5.5); ctx.lineTo(eyes[1] - 3, eyeY - 7.5); ctx.stroke(); } // 걱정 눈썹 (안쪽이 올라감)
-  ctx.fillStyle = '#1E1A1C'; ctx.beginPath(); ctx.ellipse(16 + lk, 6, 3.4, 2.6, 0, 0, 6.3); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(15 + lk, 5, 1, 0, 6.3); ctx.fill(); // 코
-  ctx.strokeStyle = '#6E4A3A'; ctx.lineWidth = 1.3; ctx.beginPath();
-  if (happy) { ctx.moveTo(6 + lk, 11); ctx.quadraticCurveTo(11 + lk, 17, 16 + lk, 11); ctx.stroke(); ctx.fillStyle = '#E8788A'; ctx.beginPath(); ctx.ellipse(11 + lk, 14, 3, 2.2, 0, 0, 6.3); ctx.fill(); }
-  else if (oops) { ctx.moveTo(7 + lk, 13); ctx.quadraticCurveTo(11 + lk, 10, 15 + lk, 13); ctx.stroke(); ctx.fillStyle = '#5ED3F3'; ctx.beginPath(); ctx.moveTo(-15, -12); ctx.quadraticCurveTo(-19, -4, -15, -2); ctx.quadraticCurveTo(-11, -4, -15, -12); ctx.fill(); }
-  else { ctx.moveTo(16 + lk, 9); ctx.quadraticCurveTo(13.5 + lk, 13.5, 9 + lk, 11); ctx.moveTo(16 + lk, 9); ctx.quadraticCurveTo(18.5 + lk, 13.5, 21 + lk, 11); ctx.stroke(); }
-  ctx.fillStyle = 'rgba(247,150,140,.35)'; ctx.beginPath(); ctx.ellipse(-10 + lk, 5, 3.8, 2.4, 0, 0, 6.3); ctx.fill(); // 볼터치
-  ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, 25, Math.PI * 1.1, Math.PI * 1.7); ctx.stroke(); // 후드 테두리 하이라이트
-  if (dive) { ctx.fillStyle = 'rgba(159,216,255,.45)'; ctx.strokeStyle = '#1E4FB0'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-11 + lk, -9, 29, 15, 6); ctx.fill(); ctx.stroke(); }
+  const fg=ctx.createRadialGradient(-7+lk,-13,2,1,2,30); fg.addColorStop(0,'#ffe1a9'); fg.addColorStop(.55,fur); fg.addColorStop(1,'#b66740');
+  ctx.fillStyle=fg; ctx.strokeStyle=dark; ctx.lineWidth=1.9;
+  ctx.beginPath(); ctx.moveTo(-21,-10); ctx.bezierCurveTo(-17,-25,9,-27,22,-14); ctx.bezierCurveTo(28,-9,28,-1,25,5);
+  ctx.lineTo(28,9); ctx.lineTo(23,10); ctx.lineTo(26,14); ctx.quadraticCurveTo(17,26,0,25); ctx.quadraticCurveTo(-19,25,-24,13); ctx.lineTo(-28,10); ctx.lineTo(-24,7); ctx.quadraticCurveTo(-29,-1,-21,-10); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Urajiro cream markings: two cheek tufts flow into the rounded muzzle.
+  const cream=ctx.createLinearGradient(0,-2,0,25); cream.addColorStop(0,'#fff6dd'); cream.addColorStop(1,'#f3d7ac');
+  ctx.fillStyle=cream; ctx.beginPath();
+  ctx.moveTo(-20,3); ctx.quadraticCurveTo(-13,-1,-6,5); ctx.quadraticCurveTo(3,8,9,2); ctx.quadraticCurveTo(19,-2,24,5);
+  ctx.quadraticCurveTo(27,16,15,21); ctx.quadraticCurveTo(4,26,-10,21); ctx.quadraticCurveTo(-24,17,-20,3); ctx.fill();
+  ctx.fillStyle=furL; for(const bx of [-5+lk,12+lk]) {ctx.beginPath();ctx.ellipse(bx,-10,4.1,2.4,-.14,0,Math.PI*2);ctx.fill();}
+  // Small adventure cap, worn above the brow, with open ears.
+  const cap=ctx.createLinearGradient(0,-33,0,-14); cap.addColorStop(0,'#f2cc8b');cap.addColorStop(1,'#ab783f');
+  ctx.save();ctx.translate(-7,-16);ctx.rotate(-.10+P.hood*.12);
+  ctx.fillStyle=cap;ctx.strokeStyle='#60442d';ctx.lineWidth=1.4;ctx.beginPath();
+  ctx.moveTo(-17,3);ctx.quadraticCurveTo(-17,-13,-7,-14);ctx.quadraticCurveTo(5,-18,13,-7);ctx.lineTo(16,3);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#40776f';ctx.beginPath();ctx.roundRect(-17,-2,33,4,1.5);ctx.fill();
+  ctx.fillStyle='#d5a364';ctx.beginPath();ctx.ellipse(2,4,22,4.8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(255,246,211,.65)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-14,3);ctx.quadraticCurveTo(3,6,18,3);ctx.stroke();
+  ctx.restore();
+  const eyeY=-1, eyes=[-5+lk,11+lk];
+  for (const ex of eyes) {
+    ctx.strokeStyle='#392923';ctx.lineCap='round';ctx.lineWidth=1.8;
+    if (player.blink>0) {ctx.beginPath();ctx.moveTo(ex-4,eyeY);ctx.quadraticCurveTo(ex,eyeY+2.3,ex+4,eyeY);ctx.stroke();continue;}
+    if (happy) {ctx.beginPath();ctx.moveTo(ex-4,eyeY+1);ctx.quadraticCurveTo(ex,eyeY-5,ex+4,eyeY+1);ctx.stroke();continue;}
+    ctx.fillStyle='#fff9e9';ctx.beginPath();ctx.ellipse(ex,eyeY,5.3,6.4,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    const ix=ex+0.8+P.look*.75;
+    const ig=ctx.createRadialGradient(ix-1,eyeY-2,1,ix,eyeY+1,4.8);ig.addColorStop(0,'#77533a');ig.addColorStop(.7,'#332621');ig.addColorStop(1,'#17181a');
+    ctx.fillStyle=ig;ctx.beginPath();ctx.ellipse(ix,eyeY+.4,3.5,4.8,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ix+1,eyeY-2.1,1.45,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(ix-1.3,eyeY+2,.65,0,Math.PI*2);ctx.fill();
+  }
+  if(oops){ctx.strokeStyle='#5b392a';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(eyes[0]-4,eyeY-7);ctx.quadraticCurveTo(eyes[0],eyeY-10,eyes[0]+4,eyeY-8);ctx.moveTo(eyes[1]-4,eyeY-8);ctx.quadraticCurveTo(eyes[1],eyeY-10,eyes[1]+4,eyeY-7);ctx.stroke();}
+  const nx=14+lk, ny=8;
+  const ng=ctx.createLinearGradient(nx,ny-4,nx,ny+3);ng.addColorStop(0,'#58443b');ng.addColorStop(1,'#211c1b');
+  ctx.fillStyle=ng;ctx.beginPath();ctx.moveTo(nx-4,ny-2);ctx.quadraticCurveTo(nx,ny-4,nx+4,ny-2);ctx.quadraticCurveTo(nx+3,ny+2,nx,ny+3);ctx.quadraticCurveTo(nx-3,ny+2,nx-4,ny-2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.ellipse(nx-1,ny-1.8,1.8,.75,-.2,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#755044';ctx.lineWidth=1.25;ctx.beginPath();
+  if(happy){ctx.moveTo(nx-8,ny+6);ctx.quadraticCurveTo(nx-3,ny+13,nx+2,ny+6);ctx.stroke();ctx.fillStyle='#ed9691';ctx.beginPath();ctx.ellipse(nx-3,ny+9,3,1.8,0,0,Math.PI*2);ctx.fill();}
+  else if(oops){ctx.moveTo(nx-8,ny+7);ctx.quadraticCurveTo(nx-4,ny+2,nx,ny+7);ctx.stroke();}
+  else{ctx.moveTo(nx,ny+3);ctx.quadraticCurveTo(nx-3,ny+7,nx-7,ny+5);ctx.moveTo(nx,ny+3);ctx.quadraticCurveTo(nx+2,ny+7,nx+5,ny+5);ctx.stroke();}
+  ctx.fillStyle='rgba(236,135,118,.34)';ctx.beginPath();ctx.ellipse(-14+lk,7,4.8,2.7,-.15,0,Math.PI*2);ctx.ellipse(21+lk,7,3.1,2.5,0,0,Math.PI*2);ctx.fill();
+  if(dive){ctx.fillStyle='rgba(159,216,255,.43)';ctx.strokeStyle='#297aa1';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(-13+lk,-9,33,19,7);ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.72)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-9+lk,-5);ctx.lineTo(-4+lk,-7);ctx.stroke();}
   ctx.restore();
   // ---- 잠자리채 + 두 손: 머리까지 그린 뒤 맨 앞에. 먼 손은 손잡이 끝을, 가까운 손은 손잡이를 받쳐 쥔다 ----
   const netAng = P.net, sw = player.swing > 0 ? 1 - player.swing / SWING_T : 0, pHit = clamp01((sw - .2) / .45);
   if (player.swing > 0 && pHit > 0 && pHit < 1) { ctx.globalAlpha = .28 * (1 - pHit * .7); ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.moveTo(hxN, hyN); ctx.arc(hxN, hyN, 96, netAng, Math.min(netAng + 1.1, 1.15)); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; } // 휘두른 궤적
   ctx.save(); ctx.translate(hxN, hyN); ctx.rotate(netAng);
-  ctx.strokeStyle = '#4A2E14'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(58, 0); ctx.stroke(); ctx.strokeStyle = '#A8743B'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(-6, -1.2); ctx.lineTo(56, -1.2); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.ellipse(78, 0, 22, 16, 0, 0, 6.3); ctx.fill(); ctx.strokeStyle = '#2E2A33'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(78, 0, 22, 16, 0, 0, 6.3); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(78 + i * 7, -14); ctx.lineTo(78 + i * 7, 14); ctx.stroke(); ctx.beginPath(); ctx.moveTo(58, i * 5); ctx.lineTo(98, i * 5); ctx.stroke(); }
+  // Curved rim and clipped diagonal mesh, keeping both animated paw grips aligned.
+  ctx.strokeStyle = '#62432c'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(58, 0); ctx.stroke();
+  const handle=ctx.createLinearGradient(0,-3,0,3);handle.addColorStop(0,'#f8d8a0');handle.addColorStop(.45,'#b78046');handle.addColorStop(1,'#80502c');
+  ctx.strokeStyle=handle;ctx.lineWidth=4;ctx.stroke();
+  ctx.strokeStyle='#7b4f35';ctx.lineWidth=1;for(let q=-7;q<27;q+=4){ctx.beginPath();ctx.moveTo(q,-2);ctx.lineTo(q+1,2);ctx.stroke();}
+  ctx.fillStyle='rgba(238,255,242,.22)';ctx.beginPath();ctx.ellipse(78,0,22,16,0,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.ellipse(78,0,21,15,0,0,Math.PI*2);ctx.clip();
+  ctx.strokeStyle='rgba(245,253,238,.85)';ctx.lineWidth=.9;
+  for(let k=-36;k<38;k+=7){ctx.beginPath();ctx.moveTo(78+k,-19);ctx.lineTo(78+k+36,19);ctx.moveTo(78+k,-19);ctx.lineTo(78+k-36,19);ctx.stroke();}
+  ctx.restore();
+  const rim=ctx.createLinearGradient(78,-16,78,16);rim.addColorStop(0,'#f4e8b2');rim.addColorStop(.45,'#88b8a6');rim.addColorStop(1,'#3c796d');
+  ctx.strokeStyle='#37574b';ctx.lineWidth=3.6;ctx.beginPath();ctx.ellipse(78,0,22,16,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=rim;ctx.lineWidth=2.2;ctx.stroke();
   ctx.restore();
   paw(hxN, hyN, sh(fur, .92), netAng, true);
   paw(hxF, hyF, fur, netAng, P.grip > .5);
@@ -1151,12 +1373,53 @@ function swingNet() {
 }
 const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', KeyA: 'l', KeyD: 'r', KeyW: 'u', KeyS: 'd', Space: 'j', KeyX: 'j', Enter: 'a', KeyZ: 'a', KeyJ: 'a', KeyK: 'j', NumpadEnter: 'a' };
 const keyOf = e => KEYMAP[e.code] || ({ ' ': 'j', Enter: 'a', z: 'a', Z: 'a', x: 'j', X: 'j', a: 'l', d: 'r', w: 'u', s: 'd', A: 'l', D: 'r', W: 'u', S: 'd', 'ㅁ': 'l', 'ㅇ': 'r', 'ㅈ': 'u', 'ㄴ': 'd', 'ㅋ': 'a', 'ㅌ': 'j' })[e.key];
-window.addEventListener('keydown', e => { const k = keyOf(e); if (!k || !$('modal').hidden) return; e.preventDefault(); keys[k] = true; document.querySelector(`[data-k="${k}"]`)?.classList.add('on'); });
-window.addEventListener('keyup', e => { const k = keyOf(e); if (!k) return; keys[k] = false; document.querySelector(`[data-k="${k}"]`)?.classList.remove('on'); });
-window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+// Track each physical key and pointer independently so overlapping inputs do not cancel each other.
+const heldInputs = new Map();
+const keyboardSource = e => 'key:' + (e.code && e.code !== 'Unidentified' ? e.code : e.key.toLowerCase());
+const pointerSource = e => 'pointer:' + e.pointerId;
+function refreshInput(k) {
+  keys[k] = [...heldInputs.values()].includes(k);
+  document.querySelector(`#pad [data-k="${k}"]`)?.classList.toggle('on', keys[k]);
+}
+function holdInput(source, k) {
+  const previous = heldInputs.get(source);
+  heldInputs.set(source, k);
+  if (previous && previous !== k) refreshInput(previous);
+  refreshInput(k);
+}
+function releaseInput(source) {
+  const k = heldInputs.get(source);
+  if (!k) return;
+  heldInputs.delete(source);
+  refreshInput(k);
+}
+function clearInputs() {
+  heldInputs.clear();
+  for (const k in keys) keys[k] = false;
+  document.querySelectorAll('#pad .on').forEach(b => b.classList.remove('on'));
+}
+window.addEventListener('keydown', e => {
+  const k = keyOf(e);
+  if (!k || !$('modal').hidden) return;
+  e.preventDefault();
+  holdInput(keyboardSource(e), k);
+});
+window.addEventListener('keyup', e => releaseInput(keyboardSource(e)));
+window.addEventListener('blur', clearInputs);
 document.querySelectorAll('#pad [data-k]').forEach(btn => {
-  const k = btn.dataset.k, on = e => { e.preventDefault(); keys[k] = true; btn.classList.add('on'); try { btn.setPointerCapture(e.pointerId); } catch (_) {} }, off = () => { keys[k] = false; btn.classList.remove('on'); };
-  btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off); btn.addEventListener('pointercancel', off); btn.addEventListener('lostpointercapture', off); btn.addEventListener('contextmenu', e => e.preventDefault());
+  const k = btn.dataset.k;
+  const on = e => {
+    if (!$('modal').hidden || e.button !== 0) return;
+    e.preventDefault();
+    holdInput(pointerSource(e), k);
+    try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+  };
+  const off = e => releaseInput(pointerSource(e));
+  btn.addEventListener('pointerdown', on);
+  btn.addEventListener('pointerup', off);
+  btn.addEventListener('pointercancel', off);
+  btn.addEventListener('lostpointercapture', off);
+  btn.addEventListener('contextmenu', e => e.preventDefault());
 });
 cv.addEventListener('pointerdown', e => { e.preventDefault(); toast('아래 키패드로 움직이고 잡기 버튼으로 휘둘러요!'); });
 // 길게 누르기·드래그·확대 막기 (터치 기기)
@@ -1206,7 +1469,7 @@ function showCard(b, mode) {
     <div class="cnt">지금까지 ${n}마리 잡았어요</div>
     </div>
     <button class="close" id="mClose">${mode === 'new' ? '도감에 넣기!' : '좋아요!'}</button>`;
-  modalOpenedAt = performance.now(); for (const k in keys) keys[k] = false; document.querySelectorAll('#pad .on').forEach(b => b.classList.remove('on'));
+  modalOpenedAt = performance.now(); clearInputs();
   $('modal').hidden = false; $('mClose').onclick = () => { if (performance.now() - modalOpenedAt < 300) return; $('modal').hidden = true; beep(SND.tap); };
 }
 let modalOpenedAt = 0;
@@ -1228,12 +1491,47 @@ function renderHud() {
   $('sndBtn').textContent = S.sound ? '🔊' : '🔇'; $('todayCnt').textContent = S.total ? `모두 ${S.total}마리` : ''; $('dexCnt').textContent = `${n}/${BUGS.length}종`;
   if (n === BUGS.length && !S.done) { S.done = true; save(); setTimeout(() => { confetti(); toast('🏆 도감을 모두 채웠어요! 곤충 박사님!'); }, 600); }
 }
+
 function renderPlaces() {
   const box = $('places'); box.innerHTML = '';
-  PLACES.forEach(p => { const b = document.createElement('button'); b.className = 'place' + (p.id === S.place ? ' on' : ''); const got = BUGS.filter(x => x.place.includes(p.id) && S.caught[x.id]).length, all = BUGS.filter(x => x.place.includes(p.id)).length;
-    b.innerHTML = `<img class="px" src="${icon(p.id)}" alt="">${p.name}<small>${got}/${all}</small>`; b.addEventListener('click', () => { if (S.place !== p.id) { S.place = p.id; bugs = []; spawnT = .3; player.x = WW / 2; player.y = 0; player.vy = 0; player.py = 220; player.gy = GROUND + 8; player.vx = 0; player.vfy = 0; player.vgy = 0; cam = camTarget = clamp(player.x - W / 2, 0, WW - W); save(); renderPlaces(); renderScene(); preloadFrames(); beep(SND.tap); } }); box.appendChild(b); });
+  REGIONS.forEach(r => {
+    const button = document.createElement('button');
+    const active = r.places.includes(S.place);
+    const species = BUGS.filter(b => r.places.some(p => b.place.includes(p)));
+    const got = species.filter(b=>S.caught[b.id]).length;
+    button.className = 'place' + (active ? ' on' : '');
+    button.dataset.region = r.id;
+    button.setAttribute('aria-pressed', String(active));
+    const cover = r.places[0];
+    button.innerHTML = '<img class="map-thumb" src="'+WORLD_ART[cover]+'" alt="">'+r.name+'<small>'+got+'/'+species.length+'</small>';
+    button.addEventListener('click', () => { if (!active) changeArea(cover); });
+    box.appendChild(button);
+  });
+  const nav=$('zoneNav'), reg=regionOf(S.place);
+  nav.innerHTML=''; nav.hidden=reg.places.length<2;
+  if (!nav.hidden) {
+    const label=document.createElement('span');label.className='zone-label';label.textContent='서식지';nav.appendChild(label);
+    reg.places.forEach(id=>{
+      const b=document.createElement('button');
+      b.className='zone-btn'+(id===S.place?' on':'');
+      b.dataset.zone=id;
+      b.textContent=placeById(id).name;
+      b.setAttribute('aria-pressed',String(id===S.place));
+      b.addEventListener('click',()=>changeArea(id));
+      nav.appendChild(b);
+    });
+  }
 }
-function renderScene() { const p = placeOf(); $('placeName').textContent = (S.night && !p.dark ? '밤의 ' : '') + p.name; $('placeHint').textContent = p.hint; $('dayBtn').textContent = S.night ? '🌙 밤' : '☀️ 낮'; $('dayBtn').hidden = !!p.dark; $('btnJ').hidden = !!p.free; }
+function renderScene() {
+  const p=placeOf(), r=regionOf(p.id), i=r.places.indexOf(p.id);
+  $('placeName').textContent=(S.night && !p.dark?'밤의 ':'')+(r.places.length>1?r.name+' · '+p.name:p.name);
+  const next=[];
+  if(i>0) next.push('← '+placeById(r.places[i-1]).name);
+  if(i<r.places.length-1) next.push(placeById(r.places[i+1]).name+' →');
+  $('placeHint').textContent=p.hint+(next.length?' | '+next.join(' · '):'');
+  $('dayBtn').textContent=S.night?'🌙 밤':'☀️ 낮';
+  $('dayBtn').hidden=!!p.dark; $('btnJ').hidden=!!p.free;
+}
 function renderStrip() {
   const st = $('strip'); st.innerHTML = ''; $('stripEmpty').hidden = S.recent.length > 0;
   S.recent.forEach(id => { const b = BUG[id]; if (!b) return; const d = document.createElement('button'); d.className = 'mini'; const ph = PHOTOS[id]; d.innerHTML = `<div class="b${ph && ph.img ? ' photo' : ''}">${ph && ph.img ? `<img class="bg" aria-hidden="true" src="${smallPhoto(ph.img)}" alt="" onerror="this.remove()"><img src="${smallPhoto(ph.img)}" width="250" height="250" decoding="async" alt="${b.name}" loading="lazy" onerror="this.src='${bugURL(id)}';this.parentElement.classList.remove('photo')">` : `<img src="${bugURL(id)}" alt="">`}</div>${b.name}`; d.addEventListener('click', () => showCard(b, 'view')); st.appendChild(d); });
@@ -1241,9 +1539,9 @@ function renderStrip() {
 let filter = 'all';
 function renderGrid() {
   const fs = $('filters'); if (!fs.children.length) {
-    [['all', '전체'], ['meadow', '풀밭'], ['forest', '숲'], ['pond', '연못'], ['river', '강'], ['valley', '계곡'], ['wetland', '습지'], ['stream', '하천'], ['yard', '마당'], ['home', '집안'], ['sea', '바다'], ['mountain', '산'], ['sky', '하늘'], ['deepsea', '심해'], ['underground', '땅속'], ['rocks', '바위틈'], ['cave', '동굴'], ['desert', '사막'], ['rainforest', '열대우림'], ['night', '🌙 밤'], ['rare', '⭐ 희귀'], ['not', '곤충 아님'], ['got', '✅ 잡은 것']].forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (k === filter ? ' on' : ''); c.dataset.k = k; c.textContent = label; c.addEventListener('click', () => { filter = k; [...fs.children].forEach(x => x.classList.toggle('on', x.dataset.k === k)); renderGrid(); }); fs.appendChild(c); });
+    [['all','전체'], ...REGIONS.map(r=>[r.id,r.name]), ['night','🌙 밤'], ['rare','⭐ 희귀'], ['not','곤충 아님'], ['got','✅ 잡은 것']].forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (k === filter ? ' on' : ''); c.dataset.k = k; c.textContent = label; c.addEventListener('click', () => { filter = k; [...fs.children].forEach(x => x.classList.toggle('on', x.dataset.k === k)); renderGrid(); }); fs.appendChild(c); });
   }
-  const list = BUGS.filter(b => filter === 'all' || (filter === 'night' ? b.time !== 'day' : filter === 'rare' ? b.rare === 2 : filter === 'not' ? b.notInsect : filter === 'got' ? S.caught[b.id] : b.place.includes(filter)));
+  const list = BUGS.filter(b => filter === 'all' || (filter === 'night' ? b.time !== 'day' : filter === 'rare' ? b.rare === 2 : filter === 'not' ? b.notInsect : filter === 'got' ? S.caught[b.id] : regionContains(filter,b)));
   const grid = $('grid'); grid.innerHTML = '';
   list.forEach(b => { const n = S.caught[b.id] || 0, known = n > 0; const c = document.createElement('button'); c.className = 'card' + (known ? '' : ' unknown') + (known && S.recent[0] === b.id && n === 1 ? ' new' : '');
     c.innerHTML = `${b.rare === 2 ? '<span class="rare">⭐</span>' : ''}${known ? `<span class="cnt">${n}</span>` : ''}${known ? photoThumb(b) : `<img src="${bugURL(b.id)}" alt="" loading="lazy">`}<div class="nm">${known ? b.name : '???'}</div>`;
@@ -1255,7 +1553,7 @@ function askReset() {
   $('mbox').innerHTML = `<div class="confirm"><div class="big">🗑️</div><h3>잡은 곤충을 모두 지울까요?</h3>
     <p>${n ? `도감에 넣은 <b>${n}종</b>, 지금까지 잡은 <b>${t}마리</b> 기록이 모두 사라져요.<br>지우고 나면 되돌릴 수 없어요.` : '아직 잡은 곤충이 없어요.'}</p>
     <div class="row2"><button class="close ghost" id="rNo">취소</button>${n ? '<button class="close danger" id="rYes">모두 지우기</button>' : ''}</div></div>`;
-  modalOpenedAt = performance.now(); $('modal').hidden = false; beep(SND.tap);
+  modalOpenedAt = performance.now(); clearInputs(); $('modal').hidden = false; beep(SND.tap);
   $('rNo').onclick = () => { $('modal').hidden = true; beep(SND.tap); };
   const y = $('rYes'); if (y) y.onclick = () => { if (performance.now() - modalOpenedAt < 300) return; resetProgress(); $('modal').hidden = true; };
 }
@@ -1275,8 +1573,8 @@ window.addEventListener('orientationchange', onOrient);
 // ======================= 시작 =======================
 load();
 $('logo').src = icon('bug'); document.querySelectorAll('[data-ico]').forEach(img => img.src = icon(img.dataset.ico));
-BUGS.forEach(b => bugImg(b.id));
-function preloadFrames() { BUGS.filter(b => b.place.includes(S.place)).forEach(b => { bugImg(b.id, 1); bugImg(b.id, 3); }); }
+// Decode only current habitat sprites eagerly; other species load on demand.
+function preloadFrames() { BUGS.filter(b => b.place.includes(S.place)).forEach(b => { bugImg(b.id, 0); bugImg(b.id, 1); bugImg(b.id, 3); }); }
 preloadFrames();
 renderHud(); renderPlaces(); renderScene(); renderStrip(); renderGrid();
 $('resetBtn').addEventListener('click', askReset);
@@ -1284,7 +1582,7 @@ $('dayBtn').addEventListener('click', () => { S.night = !S.night; bugs = []; spa
 $('sndBtn').addEventListener('click', () => { S.sound = !S.sound; save(); renderHud(); beep(SND.tap); });
 document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => { const same = tb.classList.contains('on'); showView(tb.dataset.v); beep(SND.tap); if (tb.dataset.v === 'ex' && same) scroller.scrollTo({ top: 0 }); else if (tb.dataset.v === 'dex') scroller.scrollTo({ top: tb.parentElement.offsetTop }); }));
 requestAnimationFrame(tick);
-window.__dbg = { bugs: () => bugs, time: () => t, cam: () => cam, player, keys, swing: swingNet, pose, url: bugURL, box: bugBox, ids: () => BUGS.map(b => b.id) };
+window.__dbg = { bugs: () => bugs, time: () => t, cam: () => cam, player, keys, swing: swingNet, pose, url: bugURL, box: bugBox, ids: () => BUGS.map(b => b.id), art: () => ({newSpecies:Object.keys(SPECIES_ART), premium:BUGS.filter(b=>!!(SPECIES_ART[b.id] || premiumBugURL(b.id,0))).map(b=>b.id)}), region: () => ({id:regionOf(S.place).id,place:S.place,all:REGIONS.map(r=>({id:r.id,places:r.places.slice()})),spawnable:spawnable().map(b=>b.id)}), heroAnimation: () => selectHeroSprite(S.place,{phase:bMotionPhase,swing:player.swing,prep:pose.jumpPrep,y:player.y,vy:player.vy,land:player.land,moving:player.moving,runT:player.runT,speed:Math.hypot(player.vx,player.vgy)}) };
 setTimeout(() => { $('hint').style.opacity = 0; }, 7000);
 })();
 </script>
